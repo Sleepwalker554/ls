@@ -25,6 +25,23 @@
   }
 }
 
+/* Publications: no underline on links; darken the text on hover instead */
+.archive > .list__item {
+  .archive__item:hover .archive__item-title,
+  a,
+  a:hover {
+    text-decoration: none;
+  }
+
+  a {
+    transition: color 0.2s ease-in-out;
+
+    &:hover {
+      color: var(--global-link-color-hover);
+    }
+  }
+}
+
 /* Publications: tighten the gap between a year heading and its first entry */
 .archive hr + .list__item .archive__item-title {
   margin-top: 0.5em;
