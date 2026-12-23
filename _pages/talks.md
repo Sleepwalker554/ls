@@ -81,7 +81,6 @@ I gave a talk at the [Center for Language and Speech Processing (CLSP)](https://
     pdfjsLib.getDocument(viewer.dataset.pdf).promise.then(function (doc) {
       return doc.getPage(1);
     }).then(function (page) {
-      // Render at a fixed high resolution; CSS scales the canvas to the box width
       var viewport = page.getViewport({ scale: 1800 / page.getViewport({ scale: 1 }).width });
       var canvas = document.createElement("canvas");
       canvas.width = Math.floor(viewport.width);
