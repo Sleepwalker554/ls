@@ -78,8 +78,8 @@
   border-radius: $border-radius;
 }
 
-/* Conference & Talk: poster in a small scrollable box, rendered by PDF.js */
-.poster-viewer {
+/* Conference & Talk: poster or slides in a small scrollable box, rendered by PDF.js */
+.pdf-viewer {
   height: 360px;
   max-height: 60vw; // smaller on phones, so the box stays a preview
   overflow-y: auto;
@@ -93,5 +93,16 @@
 
   > p {
     margin: 1em;
+  }
+}
+
+/* Slides: the box is as tall as one slide */
+.pdf-viewer--slides {
+  height: auto;
+  max-height: none;
+  aspect-ratio: 16 / 9;
+
+  .pdf-viewer__page + .pdf-viewer__page {
+    border-top: 1px solid var(--global-border-color);
   }
 }

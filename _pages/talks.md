@@ -37,7 +37,7 @@ At the [2026 IEEE Workshop on Spoken Language Technology](https://attend.ieee.or
 
 [Poster]({{ base_path }}/Conference/SLT/SLT_Poster.pdf)
 
-<div class="poster-viewer" data-pdf="{{ base_path }}/Conference/SLT/SLT_Poster.pdf" tabindex="0" role="region" aria-label="IEEE SLT 2026 poster"><p>Loading poster…</p></div>
+<div class="pdf-viewer" data-pdf="{{ base_path }}/Conference/SLT/SLT_Poster.pdf" tabindex="0" role="region" aria-label="IEEE SLT 2026 poster"><p>Loading…</p></div>
 
 <figure class="third">
 {% for photo in page.slt_photos %}<a href="{{ base_path }}/Conference/SLT/image/{{ photo.file }}" title="{{ photo.alt }}"><img src="{{ base_path }}/Conference/SLT/image/{{ photo.file }}" alt="{{ photo.alt }}"></a>
@@ -51,7 +51,7 @@ At the [5th AACL & 15th IJCNLP](https://2026.aaclnet.org/), I gave an oral prese
 
 [Slides]({{ base_path }}/Conference/AACL/AACL_Presentation.pdf), [Poster]({{ base_path }}/Conference/AACL/AACL_Poster.pdf)
 
-<div class="poster-viewer" data-pdf="{{ base_path }}/Conference/AACL/AACL_Poster.pdf" tabindex="0" role="region" aria-label="AACL-IJCNLP 2026 poster"><p>Loading poster…</p></div>
+<div class="pdf-viewer" data-pdf="{{ base_path }}/Conference/AACL/AACL_Poster.pdf" tabindex="0" role="region" aria-label="AACL-IJCNLP 2026 poster"><p>Loading…</p></div>
 
 <figure class="third">
 {% for photo in page.aacl_photos %}<a href="{{ base_path }}/Conference/AACL/image/{{ photo.file }}" title="{{ photo.alt }}"><img src="{{ base_path }}/Conference/AACL/image/{{ photo.file }}" alt="{{ photo.alt }}"></a>
@@ -67,27 +67,57 @@ I gave a talk at the [Center for Language and Speech Processing (CLSP)](https://
 
 [Slides]({{ base_path }}/Conference/Talk/CLSP_Seminar.pdf)
 
+<div class="pdf-viewer pdf-viewer--slides" data-pdf="{{ base_path }}/Conference/Talk/CLSP_Seminar.pdf" tabindex="0" role="region" aria-label="CLSP Student Seminar slides"><p>Loading…</p></div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+{% comment %}
+Each page is drawn only while it is near the visible part of its box, so long slide decks stay light.
+Do not use "//" comments in this script: the production build puts the whole page on one line.
+{% endcomment %}
 <script>
 (function () {
   if (window.pdfjsLib) {
     pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
   }
-  document.querySelectorAll(".poster-viewer").forEach(function (viewer) {
+  document.querySelectorAll(".pdf-viewer").forEach(function (viewer) {
+    var url = viewer.dataset.pdf;
     function fail() {
-      viewer.innerHTML = '<p>The poster could not be displayed here. <a href="' + viewer.dataset.pdf + '">Open poster</a></p>';
+      viewer.innerHTML = '<p>This file could not be displayed here. <a href="' + url + '">Open PDF</a></p>';
     }
     if (!window.pdfjsLib) { fail(); return; }
-    pdfjsLib.getDocument(viewer.dataset.pdf).promise.then(function (doc) {
-      return doc.getPage(1);
-    }).then(function (page) {
-      var viewport = page.getViewport({ scale: 1800 / page.getViewport({ scale: 1 }).width });
-      var canvas = document.createElement("canvas");
-      canvas.width = Math.floor(viewport.width);
-      canvas.height = Math.floor(viewport.height);
-      return page.render({ canvasContext: canvas.getContext("2d"), viewport: viewport }).promise.then(function () {
+    pdfjsLib.getDocument({ url: url, disableAutoFetch: true, disableStream: true }).promise.then(function (doc) {
+      return doc.getPage(1).then(function (first) {
+        var size = first.getViewport({ scale: 1 });
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            var holder = entry.target;
+            holder.wanted = entry.isIntersecting;
+            if (holder.wanted) { draw(holder); } else { holder.innerHTML = ""; }
+          });
+        }, { root: viewer, rootMargin: "100% 0px" });
+        function draw(holder) {
+          if (holder.busy || holder.firstChild) return;
+          holder.busy = true;
+          doc.getPage(holder.pageNumber).then(function (page) {
+            var viewport = page.getViewport({ scale: 1800 / page.getViewport({ scale: 1 }).width });
+            var canvas = document.createElement("canvas");
+            canvas.width = Math.floor(viewport.width);
+            canvas.height = Math.floor(viewport.height);
+            return page.render({ canvasContext: canvas.getContext("2d"), viewport: viewport }).promise.then(function () {
+              page.cleanup();
+              if (holder.wanted) holder.appendChild(canvas);
+            });
+          }).catch(function (error) { console.error(error); }).then(function () { holder.busy = false; });
+        }
         viewer.innerHTML = "";
-        viewer.appendChild(canvas);
+        for (var n = 1; n <= doc.numPages; n++) {
+          var holder = document.createElement("div");
+          holder.className = "pdf-viewer__page";
+          holder.style.aspectRatio = size.width + " / " + size.height;
+          holder.pageNumber = n;
+          viewer.appendChild(holder);
+          observer.observe(holder);
+        }
       });
     }).catch(fail);
   });
