@@ -66,3 +66,32 @@
   margin-bottom: 1em;
   border: 1px solid var(--global-border-color);
 }
+
+/* Conference & Talk: small event logo before the heading (white backing keeps dark lettering visible in dark mode) */
+.event-logo {
+  height: 2em;
+  width: auto;
+  margin-right: 0.4em;
+  padding: 2px 4px;
+  vertical-align: middle;
+  background: #fff;
+  border-radius: $border-radius;
+}
+
+/* Conference & Talk: poster in a small scrollable box, rendered by PDF.js */
+.poster-viewer {
+  height: 360px;
+  max-height: 60vw; // smaller on phones, so the box stays a preview
+  overflow-y: auto;
+  border: 1px solid var(--global-border-color);
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  > p {
+    margin: 1em;
+  }
+}
