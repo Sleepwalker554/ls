@@ -849,6 +849,11 @@ a:active {
   }
 }
 
+/* Sidebar: the letters "CV" are the icon on computers, the PDF icon in the menu on phones */
+.author__cv-mark {
+  display: none;
+}
+
 /* Computers only: smaller navigation bar, headings, publication panels and film posters */
 @include breakpoint($large) {
   .greedy-nav {
@@ -875,5 +880,98 @@ a:active {
 
   .photo-strip--films {
     --photo-height: 158px;
+  }
+
+  // sidebar: place and university as text, then a row of round icon buttons as wide as the photo
+  .sidebar .author__urls {
+    --icon-size: 31px;
+    --icon-gap: 5px;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px var(--icon-gap);
+    max-width: calc(5 * var(--icon-size) + 4 * var(--icon-gap));
+
+    li {
+      margin: 0;
+    }
+
+    .author__desktop {
+      flex: 0 0 100%;
+      margin-bottom: -4px;
+
+      &:has(+ li:not(.author__desktop)) {
+        margin-bottom: 8px;
+      }
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      width: var(--icon-size);
+      height: var(--icon-size);
+      margin: 0;
+      padding: 0;
+      color: var(--global-link-color);
+      font-size: 0; // only the icon shows; the name stays for screen readers and in the tooltip
+      background: rgba(128, 90, 200, 0.12);
+      border-radius: 999px;
+      transition: color 0.2s ease-in-out, background-color 0.2s ease-in-out, transform 0.2s ease-in-out;
+
+      i {
+        width: auto;
+        margin: 0;
+        padding: 0;
+        color: inherit;
+        font-size: 15px;
+      }
+
+      &:not(.btn):not(.link-button):hover,
+      &:not(.btn):not(.link-button):focus-visible,
+      &:not(.btn):not(.link-button):active {
+        color: var(--global-bg-color);
+        text-decoration: none;
+        background: var(--global-link-color);
+        transform: translateY(-2px);
+      }
+    }
+
+    .author__cv i {
+      display: none;
+    }
+
+    .author__cv-mark {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1;
+    }
+  }
+}
+
+/* Small laptops: the sidebar is narrower */
+@media (min-width: 925px) and (max-width: 1279px) {
+  .sidebar .author__urls {
+    --icon-size: 24px;
+    --icon-gap: 3px;
+
+    .author__desktop {
+      font-size: 12px;
+
+      i {
+        margin-right: 0.2em;
+        padding-right: 0.2em;
+      }
+    }
+
+    a i {
+      font-size: 12px;
+    }
+
+    .author__cv-mark {
+      font-size: 10px;
+    }
   }
 }
