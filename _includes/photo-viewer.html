@@ -1,0 +1,41 @@
+{% comment %}
+Enlarged photo with previous and next, for the links in .photo-strip and .photo-grid.
+Do not use "//" comments here: the production build puts the whole page on one line.
+{% endcomment %}
+<dialog id="photo-viewer" class="photo-viewer" aria-label="Photo">
+  <img src="data:," alt="">
+  <p class="photo-viewer__caption"></p>
+  <button type="button" class="photo-viewer__prev" aria-label="Previous photo">&#8249;</button>
+  <button type="button" class="photo-viewer__next" aria-label="Next photo">&#8250;</button>
+</dialog>
+<script>
+(function () {
+  var dialog = document.getElementById("photo-viewer");
+  if (!dialog.showModal) return;
+  var image = dialog.querySelector("img"), caption = dialog.querySelector("p"), links = [], index = 0;
+  function show(n) {
+    index = (n + links.length) % links.length;
+    image.src = links[index].href;
+    var title = links[index].title || links[index].dataset.title;
+    image.alt = title;
+    caption.textContent = title + " (" + (index + 1) + "/" + links.length + ")";
+  }
+  document.querySelectorAll(".photo-strip:not(.photo-strip--films), .photo-grid").forEach(function (strip) {
+    strip.addEventListener("click", function (event) {
+      var link = event.target.closest("a");
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      links = Array.from(strip.querySelectorAll("a:not([aria-hidden])"));
+      show(links.findIndex(function (item) { return item.href === link.href; }));
+      dialog.showModal();
+    });
+  });
+  dialog.querySelector(".photo-viewer__prev").addEventListener("click", function () { show(index - 1); });
+  dialog.querySelector(".photo-viewer__next").addEventListener("click", function () { show(index + 1); });
+  dialog.addEventListener("click", function (event) { if (!event.target.closest("button")) dialog.close(); });
+  dialog.addEventListener("keydown", function (event) {
+    if (event.key === "ArrowLeft") show(index - 1);
+    if (event.key === "ArrowRight") show(index + 1);
+  });
+})();
+</script>

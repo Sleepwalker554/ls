@@ -9,7 +9,7 @@ redirect_from:
 
 {% include base_path %}
 
-[Download CV]({{ base_path }}/Luqi_CV.pdf)
+<p class="link-buttons">{% include link-button.html name="Download CV" url="/Luqi_CV.pdf" %}</p>
 
 <div id="cv-viewer" class="cv-viewer"><p>Loading CV…</p></div>
 

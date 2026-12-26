@@ -39,5 +39,32 @@ author_profile: true
   {% endfor %}
 {% endif %}
 
-
-
+<dialog id="publication-dialog" class="publication-dialog" aria-labelledby="publication-dialog-title">
+  <div class="publication-dialog__body" tabindex="-1"></div>
+</dialog>
+{% comment %}
+The title opens the paper; a click anywhere else on the panel opens its introduction card.
+Do not use "//" comments in this script: the production build puts the whole page on one line.
+{% endcomment %}
+<script>
+(function () {
+  var dialog = document.getElementById("publication-dialog");
+  if (!dialog.showModal) return;
+  var body = dialog.querySelector(".publication-dialog__body");
+  document.querySelectorAll(".publication").forEach(function (card) {
+    card.classList.add("publication--clickable");
+    card.tabIndex = 0;
+    card.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" && event.target === card) { event.preventDefault(); card.click(); }
+    });
+    card.addEventListener("click", function (event) {
+      if (event.target.closest("a") || String(window.getSelection())) return;
+      body.replaceChildren(card.querySelector("template").content.cloneNode(true));
+      dialog.showModal();
+      body.scrollTop = 0;
+      body.focus();
+    });
+  });
+  dialog.addEventListener("click", function (event) { if (event.target === dialog) dialog.close(); });
+})();
+</script>

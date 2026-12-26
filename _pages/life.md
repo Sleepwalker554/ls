@@ -26,8 +26,8 @@ film_gallery:
     title: "Peppermint Candy (Lee Chang-dong, 1999)"
   - url: "https://www.imdb.com/title/tt0111845/"
     image_path: "https://m.media-amazon.com/images/M/MV5BMjI1ZDdhM2ItNjY0NC00MjRhLWIwZDMtNWZhMzcwNjkwNjQyXkEyXkFqcGc@._V1_.jpg"
-    alt: "Through the Olive Trees (Abbas Kiarostami, 1992)"
-    title: "Through the Olive Trees (Abbas Kiarostami, 1992)"
+    alt: "Through the Olive Trees (Abbas Kiarostami, 1994)"
+    title: "Through the Olive Trees (Abbas Kiarostami, 1994)"
   - url: "https://www.imdb.com/title/tt0112913/"
     image_path: "https://m.media-amazon.com/images/M/MV5BMTc3NzI0MzQ3M15BMl5BanBnXkFtZTcwMzA0MDMzNA@@._V1_.jpg"
     alt: "Fallen Angels (Wong Kar-wai, 1995)"
@@ -162,6 +162,8 @@ travel_2026:
     title: "The Strip, Las Vegas, January 2026"
 ---
 
+{% include base_path %}
+
 *All work and no play makes Jack a dull boy.* — English Proverb
 
 ## Film
@@ -170,7 +172,25 @@ I love films. I savor every moment spent watching a great movie, and I cherish e
 
 To date, I have watched more than 1,400 films, and below are ten of my most beloved among them.
 
-{% include gallery id="film_gallery" caption="*Tree of Life* (Terrence Malick, 2011); *The Boys from Fengkuei* (Hsiao-Hsien Hou, 1983); *Manhattan* (Woody Allen, 1979); *GoodFellas* (Martin Scorsese, 1990); *Through the Olive Trees* (Abbas Kiarostami, 1992); *Fallen Angels* (Wong Kar-wai, 1995); *A Confucian Confusion* (Edward Yang, 1994); *Aftersun* (Charlotte Wells, 2022); *Green Snake* (Hark Tsui, 1993); *Tangerine* (Sean Baker, 2015)" %}
+<div class="photo-strip photo-strip--films" id="film-gallery" tabindex="0" role="region" aria-label="My ten favorite films">
+{% for film in page.film_gallery %}{% assign parts = film.title | split: " (" %}{% assign details = parts | last | remove: ")" | split: ", " %}<a href="{{ film.url }}"><img src="{{ film.image_path | replace: '_V1_.jpg', '_V1_UY1000_.jpg' }}" alt="{{ film.alt }}"><span class="film-info" aria-hidden="true"><em>{{ parts | first }}</em><span>{{ details | last }}</span><span>{{ details | first }}</span></span></a>
+{% endfor %}</div>
+
+{% include gallery-script.html %}
+{% comment %} Touch screens have no hover: the first tap shows the film details, the second opens the link. {% endcomment %}
+<script>
+(function () {
+  var films = document.getElementById("film-gallery");
+  startGallery(films);
+  films.addEventListener("click", function (event) {
+    var link = event.target.closest("a");
+    if (!link || !window.matchMedia("(hover: none)").matches || link.matches(".is-current.is-revealed")) return;
+    event.preventDefault();
+    films.querySelectorAll(".is-revealed").forEach(function (other) { other.classList.remove("is-revealed"); });
+    link.classList.add("is-revealed");
+  });
+})();
+</script>
 
 > “After the invention of film, human life has been extended at least threefold.” — *Yi Yi*, Edward Yang
 
@@ -180,20 +200,11 @@ I love traveling. I enjoy stepping into a bustling and unfamiliar city, experien
 
 Below are some of the cities I have visited and photos I took during the journeys.
 
-### 2026
+{% assign travel = page.travel_2023 | concat: page.travel_2024 | concat: page.travel_2025 | concat: page.travel_2026 | reverse %}
+<div class="photo-grid">
+{% for photo in travel %}{% assign parts = photo.title | split: ", " %}{% assign time = parts | last %}{% assign time_suffix = time | prepend: ", " %}<a href="{{ base_path }}/images/{{ photo.url }}" data-title="{{ photo.title }}"><img src="{{ base_path }}/images/{{ photo.image_path }}" alt="{{ photo.alt }}" loading="lazy"><span class="photo-info" aria-hidden="true"><span>{{ photo.title | remove: time_suffix }}</span><span>{{ time }}</span></span></a>
+{% endfor %}</div>
 
-{% include gallery id="travel_2026" caption="Three Natural Bridges, Wulong; Star Ferry, Hong Kong; The Strip, Las Vegas" %}
-
-### 2025
-
-{% include gallery id="travel_2025" caption="Fumin Road, Shanghai; Shanghai; Xiyuan Temple, Suzhou; West Lake, Hangzhou; Xiao Mausoleum, Nanjing; Sun Yat-sen Mausoleum Music Stage, Nanjing; The Palace Museum, Beijing; Yungang Grottoes, Datong; Kwun Lung, Hong Kong; N Seoul Tower, Seoul; Busan; Los Angeles; George Peabody Library, Baltimore; Washington D.C.; Hongya Cave, Chongqing" %}
-
-### 2024
-
-{% include gallery id="travel_2024" caption="Ruins of St. Paul's, Macau; Chungking Mansions, Hong Kong; Temple of Heaven, Beijing" %}
-
-### 2023
-
-{% include gallery id="travel_2023" caption="Wukang Mansion, Shanghai; Dalian; FIRST International Film Festival, Xining; Chaka Salt Lake, Qinghai; Singing Sand Dunes, Dunhuang; Dunhuang; National Highway, Gansu" %}
+{% include photo-viewer.html %}
 
 > "On the road again, Goin' places that I've never been, Seein' things that I may never see again, And I can't wait to get on the road again." — *On the Road Again*, Willie Nelson

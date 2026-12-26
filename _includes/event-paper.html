@@ -1,0 +1,1 @@
+{% assign paper = site.publications | where: "paperurl", include.paperurl | first %}{% assign authors = paper.excerpt | markdownify | remove: "<p>" | remove: "</p>" | remove_first: "Authors: " | strip %}<div class="event__paper" hidden><p class="event__paper-title"><a href="{{ paper.paperurl }}">{{ paper.title }}</a></p><p>{{ authors }}</p><p>{{ paper.abstract }}</p></div>

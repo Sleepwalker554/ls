@@ -1,12 +1,7 @@
 {% include base_path %}
 {% assign authors = post.excerpt | markdownify | remove: "<p>" | remove: "</p>" | remove_first: "Authors: " | strip %}
-
-<article class="event publication" itemscope itemtype="http://schema.org/CreativeWork">
-  {% if post.figure %}
-    <div class="publication__figure"><img src="{{ base_path }}/images/{{ post.figure }}" alt="" loading="lazy"></div>
-  {% endif %}
-  <div class="publication__text">
-    <h3 class="publication__title" itemprop="headline"><a href="{{ post.paperurl }}">{{ post.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</a></h3>
+{% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" | strip %}
+{% capture details %}
     {% if authors != "" %}<p>{{ authors }}</p>{% endif %}
     {% if post.category == 'patents' %}
       <p><i>{{ post.venue }}</i>, Granted {{ post.date | date: "%Y" }}</p>
@@ -15,5 +10,34 @@
     {% else %}
       <p>Published in <i>{{ post.venue_display | default: post.venue }}</i></p>
     {% endif %}
+{% endcapture %}
+{% assign linked_details = details %}
+{% if post.venue_url %}
+  {% assign venue_text = post.venue_link_text | default: post.venue_display | default: post.venue %}
+  {% capture venue_link %}<b><a href="{{ post.venue_url }}">{{ venue_text }}</a></b>{% endcapture %}
+  {% capture venue_bold %}<b>{{ venue_text }}</b>{% endcapture %}
+  {% assign linked_details = details | replace: venue_text, venue_link %}
+  {% assign details = details | replace: venue_text, venue_bold %}
+{% endif %}
+
+<article class="event publication" itemscope itemtype="http://schema.org/CreativeWork">
+  {% if post.figure %}
+    <div class="publication__figure"><img src="{{ base_path }}/images/{{ post.figure }}" alt="" loading="lazy"></div>
+  {% endif %}
+  <div class="publication__text">
+    <h3 class="publication__title" itemprop="headline"><a href="{{ post.paperurl }}">{{ title }}</a></h3>
+    {{ details }}
   </div>
+  {% comment %} The enlarged card, opened by the script in _pages/publications.html {% endcomment %}
+  <template>
+    {% if post.figure %}
+      <figure class="publication-dialog__figure">
+        <img src="{{ base_path }}/images/{{ post.figure }}" alt="">
+      </figure>
+    {% endif %}
+    <h2 id="publication-dialog-title"><a href="{{ post.paperurl }}">{{ title }}</a></h2>
+    {{ linked_details }}
+    {% if post.extra_links %}<p class="link-buttons">{% for link in post.extra_links %}{% include link-button.html name=link.name url=link.url %}{% endfor %}</p>{% endif %}
+    {% if post.abstract %}<p class="publication-dialog__abstract">{{ post.abstract }}</p>{% endif %}
+  </template>
 </article>

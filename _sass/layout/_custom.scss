@@ -37,7 +37,7 @@ a:active {
 .archive,
 .sidebar,
 .page__footer {
-  a:not(.btn) {
+  a:not(.btn):not(.link-button) {
     transition: color 0.2s ease-in-out;
 
     &:hover,
@@ -92,18 +92,23 @@ a:active {
 
 /* Conferences & Talk: small event logo before the heading (white backing keeps dark lettering visible in dark mode) */
 .event-logo {
-  height: 2em;
+  height: 2.4em;
   width: auto;
   margin-right: 0.4em;
   padding: 2px 4px;
   vertical-align: middle;
   background: #fff;
   border-radius: $border-radius;
+
+  @media (max-width: 600px) {
+    height: 1.7em; // leaves room for the name on the same line
+    margin-right: 0;
+  }
 }
 
 /* Conferences & Talk: poster or slides in a small scrollable box, rendered by PDF.js */
 .pdf-viewer {
-  height: 440px;
+  height: 280px;
   max-height: 60vw; // smaller on phones, so the box stays a preview
   overflow-y: auto;
   border: 1px solid var(--global-border-color);
@@ -119,9 +124,11 @@ a:active {
   }
 }
 
-/* Slides: the box is as tall as one slide */
+/* Slides: the box is as tall as one slide, and narrow enough to stay low */
 .pdf-viewer--slides {
+  max-width: 560px;
   height: auto;
+  margin: 0 auto;
   max-height: none;
   aspect-ratio: 16 / 9;
 
@@ -139,20 +146,25 @@ a:active {
 /* Conferences & Talk: each event in its own panel, which lifts on hover */
 .event {
   position: relative;
-  margin: 1.5em 0 2.25em;
-  padding: 1.5em;
+  margin: 1.25em 0 1.75em;
+  padding: 1.1em 1.5em;
   background: var(--global-bg-color);
   border: 1px solid rgba(128, 128, 128, 0.25); // visible in both light and dark mode
   border-radius: 10px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 
   html[data-theme="dark"] & {
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
   }
 
   > h3 {
-    margin-top: 0;
+    margin: 0 0 0.4em;
+    font-size: 1.35em;
+  }
+
+  > p {
+    margin-bottom: 0.7em;
   }
 
   > :last-child {
@@ -161,7 +173,6 @@ a:active {
 
   @media (hover: hover) {
     &:hover {
-      border-color: var(--global-link-color);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
       transform: translateY(-4px);
     }
@@ -192,8 +203,8 @@ a:active {
 .photo-strip {
   display: flex;
   gap: 0.6em;
-  margin-top: 1em;
-  padding-bottom: 0.5em;
+  margin-top: 0.75em;
+  padding-bottom: 0.4em;
   overflow-x: auto;
 
   a {
@@ -206,7 +217,7 @@ a:active {
     display: block;
     width: auto;
     max-width: none;
-    height: 170px;
+    height: 120px;
     transition: transform 0.25s ease;
   }
 
@@ -237,6 +248,7 @@ a:active {
     max-width: 92vw;
     max-height: 82vh;
     margin: 0 auto;
+    cursor: zoom-out;
   }
 
   p {
@@ -272,9 +284,39 @@ a:active {
   right: 8px;
 }
 
-.photo-viewer__close {
-  top: 8px;
-  right: 8px;
+/* Conferences & Talk: enlarged poster (whole) or slides (scrollable) */
+.event-dialog .pdf-viewer__page {
+  cursor: zoom-in;
+}
+
+.pdf-dialog {
+  .pdf-viewer {
+    width: min(94vw, 88vh * var(--page-ratio, 1.5)); // the whole poster fits on the screen
+    max-width: none;
+    height: auto;
+    max-height: none;
+    overflow: hidden;
+    background: #fff;
+    border: 0;
+    outline: 0;
+  }
+
+  .pdf-viewer--slides {
+    width: min(94vw, 88vh * 16 / 9); // one whole slide at a time
+    overflow-y: auto;
+  }
+
+  .pdf-viewer__page {
+    cursor: zoom-out;
+  }
+
+  .pdf-viewer--slides .pdf-viewer__page {
+    cursor: auto;
+  }
+
+  .photo-viewer__next {
+    right: 24px; // clear of the scrollbar
+  }
 }
 
 /* Publications: panel with the main figure on the left and the details on the right */
@@ -282,16 +324,17 @@ a:active {
   display: flex;
   gap: 1.5em;
   align-items: center;
-  margin: 1.25em 0;
-  padding: 1.25em;
+  margin: 1em 0;
+  padding: 0.75em 1em;
 
   a {
     text-decoration: none;
   }
 
   p {
-    margin: 0.6em 0 0;
+    margin: 0.35em 0 0;
     font-size: 0.95em;
+    line-height: 1.45;
   }
 
   @media (max-width: 600px) {
@@ -301,8 +344,8 @@ a:active {
 }
 
 .publication__figure {
-  flex: 0 0 240px;
-  padding: 8px;
+  flex: 0 0 190px;
+  padding: 6px;
   background: #fff; // figures are drawn for white paper
   border: 1px solid rgba(128, 128, 128, 0.25);
   border-radius: $border-radius;
@@ -310,7 +353,7 @@ a:active {
   img {
     display: block;
     width: 100%;
-    height: 150px;
+    height: 105px;
     object-fit: contain;
   }
 
@@ -328,4 +371,305 @@ a:active {
   margin: 0;
   font-size: 1.1em;
   line-height: 1.35;
+}
+
+.event--clickable,
+.publication--clickable {
+  cursor: pointer;
+}
+
+/* Publications: enlarged card that introduces the paper */
+.publication-dialog {
+  width: min(94vw, 860px);
+  max-width: none;
+  max-height: 88vh;
+  padding: 0;
+  overflow: hidden;
+  color: var(--global-text-color);
+  background: var(--global-bg-color);
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &[open] {
+      animation: publication-zoom 0.25s ease-out;
+    }
+  }
+
+  h2 {
+    margin: 0;
+    padding: 0;
+    font-size: 1.35em;
+    line-height: 1.35;
+    border: 0;
+  }
+
+  p {
+    margin: 0.6em 0 0;
+  }
+}
+
+@keyframes publication-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+.publication-dialog__body {
+  max-height: 88vh;
+  padding: 1.75em;
+  overflow-y: auto;
+  outline: 0;
+
+  @media (max-width: 600px) {
+    padding: 1.1em;
+  }
+}
+
+.publication-dialog__figure {
+  display: block;
+  margin: 0 0 1.25em;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 32vh;
+    padding: 12px;
+    object-fit: contain;
+    background: #fff; // figures are drawn for white paper
+    border: 1px solid rgba(128, 128, 128, 0.25);
+    border-radius: $border-radius;
+  }
+}
+
+.publication-dialog .publication-dialog__abstract {
+  margin-top: 1em;
+  line-height: 1.6;
+}
+
+/* GitHub, Slides, Poster, Website and Download CV buttons */
+.link-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em;
+}
+
+.page__content a.link-button,
+.archive a.link-button,
+.publication-dialog a.link-button {
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: center;
+  padding: 0.4em 1em;
+  color: var(--global-link-color);
+  font-size: 0.85em;
+  font-weight: 600;
+  line-height: 1.4;
+  border: 1px solid var(--global-link-color);
+  border-radius: 999px;
+  transition: color 0.2s ease-in-out, background-color 0.2s ease-in-out;
+
+  &:hover,
+  &:focus-visible,
+  &:active {
+    color: var(--global-bg-color);
+    background: var(--global-link-color);
+  }
+}
+
+/* Conferences & Talk: card with all the details of an event */
+.event-dialog {
+  h3 {
+    margin: 1.5em 0 0.6em;
+    font-size: 1.1em;
+  }
+
+  .event__paper-title {
+    margin-top: 0;
+    font-weight: 600;
+  }
+
+  // the whole poster, without a scrollbar
+  .pdf-viewer {
+    max-width: 560px;
+    height: auto;
+    max-height: none;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  .pdf-viewer--slides {
+    max-width: none;
+    overflow-y: auto;
+  }
+}
+
+/* Endless gallery: the photo in the middle is enlarged (_includes/gallery-script.html) */
+.gallery {
+  position: relative;
+
+  .photo-strip {
+    gap: 1em;
+    margin-top: 0;
+    padding: calc(var(--photo-height, 130px) * 0.66) 0; // room for the enlarged photo
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    a {
+      position: relative;
+      filter: brightness(0.28);
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    a.is-current {
+      z-index: 1;
+      filter: none;
+    }
+
+    a:hover img {
+      transform: none;
+    }
+
+    img {
+      height: var(--photo-height, 130px);
+    }
+  }
+
+  button {
+    position: absolute;
+    top: calc(50% - 22px);
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: #fff;
+    font-size: 28px;
+    line-height: 40px;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--global-base-color);
+    }
+  }
+}
+
+.gallery__prev {
+  left: 8px;
+}
+
+.gallery__next {
+  right: 8px;
+}
+
+/* The photos only appear in the card */
+.event--clickable > .photo-strip {
+  display: none;
+}
+
+/* Life: film posters */
+.photo-strip--films {
+  --photo-height: 205px;
+
+  @media (max-width: 600px) {
+    --photo-height: 175px;
+  }
+}
+
+/* The poster in the middle darkens on hover and shows the film's name, year and director */
+.film-info,
+.photo-info {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8em;
+  color: #fff;
+  line-height: 1.3;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.72);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+
+  em {
+    font-size: 1.4em;
+    font-weight: 600;
+  }
+}
+
+.is-current.is-revealed .film-info,
+.is-current:focus-visible .film-info {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .is-current:hover .film-info {
+    opacity: 1;
+  }
+}
+
+.film-info {
+  font-size: 9.5px; // the poster is enlarged 2.3 times, and its text with it
+}
+
+/* Life: travel photos, four in a row; the place and time appear on hover */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6em;
+  margin-bottom: 1.5em;
+
+  a {
+    position: relative;
+    overflow: hidden;
+    border-radius: $border-radius;
+    aspect-ratio: 1;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.photo-info {
+  font-size: 1em;
+
+  span:first-child {
+    font-size: 1.1em;
+    font-weight: 600;
+  }
+}
+
+.photo-grid a:focus-visible .photo-info {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .photo-grid a:hover .photo-info {
+    opacity: 1;
+  }
 }
