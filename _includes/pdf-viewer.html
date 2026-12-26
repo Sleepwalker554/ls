@@ -19,12 +19,14 @@ Do not use "//" comments in this script: the production build puts the whole pag
       return doc.getPage(1).then(function (first) {
         var size = first.getViewport({ scale: 1 });
         var observer = new IntersectionObserver(function (entries) {
+          /* A hidden box, shown only in a card, keeps the pages it has. */
+          if (!viewer.clientHeight) return;
           entries.forEach(function (entry) {
             var holder = entry.target;
             holder.wanted = entry.isIntersecting;
             if (holder.wanted) { draw(holder); return; }
-            /* Not at once: a box that is only being moved into a card keeps its pages. */
-            setTimeout(function () { if (!holder.wanted) holder.innerHTML = ""; }, 1000);
+            /* Not at once: a box that is only being moved into a card keeps its pages. The first page always stays, because a card opens with it. */
+            setTimeout(function () { if (!holder.wanted && viewer.clientHeight && holder.pageNumber > 1) holder.innerHTML = ""; }, 1000);
           });
         }, { root: viewer, rootMargin: "100% 0px" });
         function draw(holder) {
@@ -74,6 +76,8 @@ Do not use "//" comments in this script: the production build puts the whole pag
           viewer.appendChild(holder);
           observer.observe(holder);
         }
+        /* The first page of a hidden box is drawn in advance, so that it is there when the card opens. */
+        if (!viewer.clientHeight) { viewer.firstChild.wanted = true; draw(viewer.firstChild); }
       });
     }).catch(fail);
   });

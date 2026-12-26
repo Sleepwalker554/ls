@@ -37,7 +37,7 @@ aacl_photos:
 *December 13–16, 2026, Palermo, Italy*
 
 At the [2026 IEEE Workshop on Spoken Language Technology](https://attend.ieee.org/slt-2026/), I presented a poster on our paper [Emotion Across Speech and Faces: Shared Affective Mechanisms in Multimodal Foundation Models](https://arxiv.org/abs/2608.17102).
-{: .event__about}
+{: .event__card-only}
 
 <p class="link-buttons">{% include link-button.html name="Poster" url="/Conference/SLT/SLT_Poster.pdf" %}</p>
 
@@ -59,9 +59,11 @@ At the [2026 IEEE Workshop on Spoken Language Technology](https://attend.ieee.or
 *November 6–10, 2026, Hengqin, China*
 
 At the [5th AACL & 15th IJCNLP](https://2026.aaclnet.org/), I gave an oral presentation of our main conference paper [Cleaner Speech, Weaker Generalization: Revisiting Pitt-Derived Benchmarks for Alzheimer's Disease Detection](https://aclanthology.org/2026.aacl-long.62/).
-{: .event__about}
+{: .event__card-only}
 
-<p class="link-buttons">{% include link-button.html name="Poster" url="/Conference/AACL/AACL_Poster.pdf" %}{% include link-button.html name="Slides" url="/Conference/AACL/AACL_Presentation.pdf" %}</p>
+<p class="link-buttons">{% include link-button.html name="Slides" url="/Conference/AACL/AACL_Presentation.pdf" %}{% include link-button.html name="Poster" url="/Conference/AACL/AACL_Poster.pdf" %}</p>
+
+<div class="pdf-viewer pdf-viewer--slides event__card-only" data-pdf="{{ base_path }}/Conference/AACL/AACL_Presentation.pdf?v={{ site.time | date: '%s' }}" tabindex="0" role="region" aria-label="AACL-IJCNLP 2026 slides"><p>Loading…</p></div>
 
 {% comment %} An image made from the PDF: drawing the PDF itself on every visit is slow. If the PDF changes, make the image again. {% endcomment %}
 <div class="pdf-viewer" style="--page-ratio: 2600 / 3676" tabindex="0" role="region" aria-label="AACL-IJCNLP 2026 poster"><div class="pdf-viewer__page"><img src="{{ base_path }}/Conference/AACL/AACL_Poster.webp" width="2600" height="3676" alt="AACL-IJCNLP 2026 poster"></div></div>
@@ -83,7 +85,7 @@ At the [5th AACL & 15th IJCNLP](https://2026.aaclnet.org/), I gave an oral prese
 *April 24, 2026, Baltimore, MD*
 
 I gave a talk at the [Center for Language and Speech Processing (CLSP)](https://www.clsp.jhu.edu/) titled [Improving Cross-Domain Robustness of Speech-Based Alzheimer's Disease Detection with Unsupervised Domain Adaptation](https://www.clsp.jhu.edu/events/improving-cross-domain-robustness-of-speech-based-alzheimers-disease-detection-with-unsupervised-domain-adaptation-luqi-sun-april-24-2026/).
-{: .event__about}
+{: .event__card-only}
 
 <p class="link-buttons">{% include link-button.html name="Slides" url="/Conference/Talk/CLSP_Seminar.pdf" %}</p>
 
@@ -125,7 +127,7 @@ The poster or slides box and the photos are moved into the card and back again o
     moved.push({ item: item, placeholder: placeholder, position: position });
   }
   function open(panel) {
-    var viewer = panel.querySelector(".pdf-viewer"), photos = panel.querySelector(".photo-strip"), paper = panel.querySelector(".event__paper");
+    var photos = panel.querySelector(".photo-strip"), paper = panel.querySelector(".event__paper");
     body.replaceChildren();
     var title = document.createElement("h2");
     title.id = "event-dialog-title";
@@ -133,10 +135,10 @@ The poster or slides box and the photos are moved into the card and back again o
     body.appendChild(title);
     panel.querySelectorAll(":scope > p").forEach(function (p) { body.appendChild(p.cloneNode(true)); });
     dialog.showModal();
-    if (viewer) {
+    panel.querySelectorAll(".pdf-viewer").forEach(function (viewer) {
       heading(viewer.classList.contains("pdf-viewer--slides") ? "Slides" : "Poster");
       borrow(viewer);
-    }
+    });
     if (paper) {
       heading("Paper");
       Array.from(paper.children).forEach(function (p) { body.appendChild(p.cloneNode(true)); });

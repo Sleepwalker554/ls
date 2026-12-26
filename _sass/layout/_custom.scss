@@ -658,8 +658,27 @@ a:active {
   right: 8px;
 }
 
-/* The sentence about the event and the photos only appear in the card */
-.event--clickable > .event__about,
+/* All conference and talk panels have the same height; the poster or slides box takes the space that is left */
+.event--clickable {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: min(370px, 48vw + 145px);
+
+  > .pdf-viewer {
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: none;
+  }
+
+  > .pdf-viewer--slides {
+    align-self: center;
+    max-width: 100%;
+  }
+}
+
+/* The sentence about the event, the photos and some slides only appear in the card */
+.event--clickable > .event__card-only,
 .event--clickable > .photo-strip {
   display: none;
 }
