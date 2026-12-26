@@ -99,8 +99,8 @@ a:active {
 
 /* Conferences & Talk: poster or slides in a small scrollable box, rendered by PDF.js */
 .pdf-viewer {
-  height: 280px;
-  max-height: 60vw; // smaller on phones, so the box stays a preview
+  height: 220px;
+  max-height: 48vw; // smaller on phones, so the box stays a preview
   overflow-y: auto;
   border: 1px solid var(--global-border-color);
 
@@ -117,7 +117,7 @@ a:active {
 
 /* Slides: the box is as tall as one slide, and narrow enough to stay low */
 .pdf-viewer--slides {
-  max-width: 560px;
+  max-width: 480px;
   height: auto;
   margin: 0 auto;
   max-height: none;
@@ -130,7 +130,7 @@ a:active {
 
 /* CV: the panel fills the screen, with about the same space above and below, and is never taller than the page */
 .pdf-viewer--document {
-  --around: 322px; // navigation bar, profile, button and the space above and below
+  --around: 310px; // navigation bar, profile, button and the space above and below
   width: 100%;
   height: auto;
   min-height: 240px; // phones held sideways
@@ -139,7 +139,7 @@ a:active {
   aspect-ratio: var(--page-ratio, 0.773);
 
   @include breakpoint($large) {
-    --around: 262px; // the profile is at the side
+    --around: 250px; // the profile is at the side
   }
 }
 
@@ -167,6 +167,18 @@ a:active {
   }
 }
 
+/* All pages except About Me: slightly smaller text, headings and cards included. The text over photos keeps its size (.photo-info) */
+.archive,
+.page:has(.event),
+.page:has(.travel-map-frame) {
+  --text-scale: 0.92;
+  font-size: calc(0.9em * var(--text-scale)); // 0.9em as set for all pages above
+
+  @media (max-width: 600px) {
+    --text-scale: 0.95;
+  }
+}
+
 /* Conferences & Talk, Publications, CV, Life: use the empty space on the right */
 .page:has(.event),
 .page:has(.travel-map-frame),
@@ -190,7 +202,7 @@ a:active {
 .event {
   position: relative;
   margin: 1.25em 0 1.75em;
-  padding: 1.1em 1.5em;
+  padding: 0.9em 1.5em;
   background: var(--global-bg-color);
   border: 1px solid rgba(128, 128, 128, 0.25); // visible in both light and dark mode
   border-radius: 10px;
@@ -652,10 +664,10 @@ a:active {
 
 /* Life: film posters */
 .photo-strip--films {
-  --photo-height: 205px;
+  --photo-height: 188px;
 
   @media (max-width: 600px) {
-    --photo-height: 175px;
+    --photo-height: 160px;
   }
 }
 
@@ -819,7 +831,7 @@ a:active {
 }
 
 .photo-info {
-  font-size: 1em;
+  font-size: calc(1em / var(--text-scale, 1));
 
   span:first-child {
     font-size: 1.1em;
