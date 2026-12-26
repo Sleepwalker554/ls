@@ -866,10 +866,14 @@ a:active {
   }
 
   .publication {
-    font-size: 0.95em;
+    font-size: 0.9em;
+  }
+
+  .event .event-logo {
+    height: 2em;
   }
 
   .photo-strip--films {
-    --photo-height: 172px;
+    --photo-height: 158px;
   }
 }
