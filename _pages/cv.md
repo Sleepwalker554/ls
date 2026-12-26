@@ -16,7 +16,7 @@ redirect_from:
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 (function () {
-  var url = "{{ base_path }}/Luqi_CV.pdf";
+  var url = "{{ base_path }}/Luqi_CV.pdf?v={{ site.time | date: '%s' }}";
   var container = document.getElementById("cv-viewer");
   var fallback = '<p>The CV could not be displayed here. <a href="' + url + '">Download CV</a></p>';
   if (!window.pdfjsLib) { container.innerHTML = fallback; return; }

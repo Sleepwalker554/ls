@@ -30,12 +30,12 @@ author_profile: true
           {% assign title_shown = true %}
         {% endunless %}
       {% endif %}
-      {% include archive-single.html %}
+      {% include publication-card.html %}
     {% endfor %}
   {% endfor %}
 {% else %}
   {% for post in ordered_publications %}
-    {% include archive-single.html %}
+    {% include publication-card.html %}
   {% endfor %}
 {% endif %}
 

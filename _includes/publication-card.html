@@ -1,0 +1,19 @@
+{% include base_path %}
+{% assign authors = post.excerpt | markdownify | remove: "<p>" | remove: "</p>" | remove_first: "Authors: " | strip %}
+
+<article class="event publication" itemscope itemtype="http://schema.org/CreativeWork">
+  {% if post.figure %}
+    <div class="publication__figure"><img src="{{ base_path }}/images/{{ post.figure }}" alt="" loading="lazy"></div>
+  {% endif %}
+  <div class="publication__text">
+    <h3 class="publication__title" itemprop="headline"><a href="{{ post.paperurl }}">{{ post.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</a></h3>
+    {% if authors != "" %}<p>{{ authors }}</p>{% endif %}
+    {% if post.category == 'patents' %}
+      <p><i>{{ post.venue }}</i>, Granted {{ post.date | date: "%Y" }}</p>
+    {% elsif post.submitted %}
+      <p><i>{{ post.venue_display | default: post.venue }}</i></p>
+    {% else %}
+      <p>Published in <i>{{ post.venue_display | default: post.venue }}</i></p>
+    {% endif %}
+  </div>
+</article>

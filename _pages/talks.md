@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "Conference & Talk"
+title: "Conferences & Talk"
 permalink: /talks/
 author_profile: true
 slt_photos:
@@ -29,6 +29,8 @@ aacl_photos:
 
 ## Conferences
 
+<section class="event" markdown="1">
+
 ### <img class="event-logo" src="{{ base_path }}/images/logos/slt-2026.png" alt=""> IEEE SLT 2026
 
 *December 13–16, 2026, Palermo, Italy*
@@ -37,11 +39,15 @@ At the [2026 IEEE Workshop on Spoken Language Technology](https://attend.ieee.or
 
 [Poster]({{ base_path }}/Conference/SLT/SLT_Poster.pdf)
 
-<div class="pdf-viewer" data-pdf="{{ base_path }}/Conference/SLT/SLT_Poster.pdf" tabindex="0" role="region" aria-label="IEEE SLT 2026 poster"><p>Loading…</p></div>
+<div class="pdf-viewer" data-pdf="{{ base_path }}/Conference/SLT/SLT_Poster.pdf?v={{ site.time | date: '%s' }}" tabindex="0" role="region" aria-label="IEEE SLT 2026 poster"><p>Loading…</p></div>
 
-<figure class="third">
+<div class="photo-strip" tabindex="0" role="region" aria-label="IEEE SLT 2026 photos">
 {% for photo in page.slt_photos %}<a href="{{ base_path }}/Conference/SLT/image/{{ photo.file }}" title="{{ photo.alt }}"><img src="{{ base_path }}/Conference/SLT/image/{{ photo.file }}" alt="{{ photo.alt }}"></a>
-{% endfor %}</figure>
+{% endfor %}</div>
+
+</section>
+
+<section class="event" markdown="1">
 
 ### <img class="event-logo" src="{{ base_path }}/images/logos/aacl-ijcnlp-2026.png" alt=""> AACL-IJCNLP 2026
 
@@ -51,13 +57,17 @@ At the [5th AACL & 15th IJCNLP](https://2026.aaclnet.org/), I gave an oral prese
 
 [Slides]({{ base_path }}/Conference/AACL/AACL_Presentation.pdf), [Poster]({{ base_path }}/Conference/AACL/AACL_Poster.pdf)
 
-<div class="pdf-viewer" data-pdf="{{ base_path }}/Conference/AACL/AACL_Poster.pdf" tabindex="0" role="region" aria-label="AACL-IJCNLP 2026 poster"><p>Loading…</p></div>
+<div class="pdf-viewer" data-pdf="{{ base_path }}/Conference/AACL/AACL_Poster.pdf?v={{ site.time | date: '%s' }}" tabindex="0" role="region" aria-label="AACL-IJCNLP 2026 poster"><p>Loading…</p></div>
 
-<figure class="third">
+<div class="photo-strip" tabindex="0" role="region" aria-label="AACL-IJCNLP 2026 photos">
 {% for photo in page.aacl_photos %}<a href="{{ base_path }}/Conference/AACL/image/{{ photo.file }}" title="{{ photo.alt }}"><img src="{{ base_path }}/Conference/AACL/image/{{ photo.file }}" alt="{{ photo.alt }}"></a>
-{% endfor %}</figure>
+{% endfor %}</div>
+
+</section>
 
 ## Talks
+
+<section class="event" markdown="1">
 
 ### CLSP Student Seminar, Johns Hopkins University
 
@@ -67,7 +77,9 @@ I gave a talk at the [Center for Language and Speech Processing (CLSP)](https://
 
 [Slides]({{ base_path }}/Conference/Talk/CLSP_Seminar.pdf)
 
-<div class="pdf-viewer pdf-viewer--slides" data-pdf="{{ base_path }}/Conference/Talk/CLSP_Seminar.pdf" tabindex="0" role="region" aria-label="CLSP Student Seminar slides"><p>Loading…</p></div>
+<div class="pdf-viewer pdf-viewer--slides" data-pdf="{{ base_path }}/Conference/Talk/CLSP_Seminar.pdf?v={{ site.time | date: '%s' }}" tabindex="0" role="region" aria-label="CLSP Student Seminar slides"><p>Loading…</p></div>
+
+</section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 {% comment %}
@@ -120,6 +132,45 @@ Do not use "//" comments in this script: the production build puts the whole pag
         }
       });
     }).catch(fail);
+  });
+})();
+</script>
+
+<dialog id="photo-viewer" class="photo-viewer" aria-label="Photo">
+  <img src="data:," alt="">
+  <p class="photo-viewer__caption"></p>
+  <button type="button" class="photo-viewer__prev" aria-label="Previous photo">&#8249;</button>
+  <button type="button" class="photo-viewer__next" aria-label="Next photo">&#8250;</button>
+  <button type="button" class="photo-viewer__close" aria-label="Close">&#215;</button>
+</dialog>
+<script>
+(function () {
+  var dialog = document.getElementById("photo-viewer");
+  if (!dialog.showModal) return;
+  var image = dialog.querySelector("img"), caption = dialog.querySelector("p"), links = [], index = 0;
+  function show(n) {
+    index = (n + links.length) % links.length;
+    image.src = links[index].href;
+    image.alt = links[index].title;
+    caption.textContent = links[index].title + " (" + (index + 1) + "/" + links.length + ")";
+  }
+  document.querySelectorAll(".photo-strip").forEach(function (strip) {
+    strip.addEventListener("click", function (event) {
+      var link = event.target.closest("a");
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      links = Array.from(strip.querySelectorAll("a"));
+      show(links.indexOf(link));
+      dialog.showModal();
+    });
+  });
+  dialog.querySelector(".photo-viewer__prev").addEventListener("click", function () { show(index - 1); });
+  dialog.querySelector(".photo-viewer__next").addEventListener("click", function () { show(index + 1); });
+  dialog.querySelector(".photo-viewer__close").addEventListener("click", function () { dialog.close(); });
+  dialog.addEventListener("click", function (event) { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener("keydown", function (event) {
+    if (event.key === "ArrowLeft") show(index - 1);
+    if (event.key === "ArrowRight") show(index + 1);
   });
 })();
 </script>
