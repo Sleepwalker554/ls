@@ -32,7 +32,7 @@ Education
 Research Experience
 ======
 * **Aug 2025 – Present: Research Assistant, Johns Hopkins University**
-  * [SMILE Lab](https://sites.google.com/view/jhusmile/homepage), affiliated with the [Center for Language and Speech Processing (CLSP)](https://www.clsp.jhu.edu/)
+  * [SMILE Lab](https://sites.google.com/view/jhusmile/homepage/members?authuser=0), affiliated with the [Center for Language and Speech Processing (CLSP)](https://www.clsp.jhu.edu/)
   * Advisor: Prof. [Berrak Sisman](https://engineering.jhu.edu/faculty/berrak-sisman/)
   * Research focus: Deep learning based speech and language processing
 
