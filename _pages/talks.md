@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "Conferences & Talk"
+hide_title: true # the page starts with its first section heading
 permalink: /talks/
 author_profile: true
 slt_photos:
@@ -27,7 +28,7 @@ aacl_photos:
 
 {% include base_path %}
 
-## Conferences
+<h2 class="section-heading">Conferences</h2><hr />
 
 <section class="event" markdown="1">
 
@@ -69,7 +70,7 @@ At the [5th AACL & 15th IJCNLP](https://2026.aaclnet.org/), I gave an oral prese
 
 </section>
 
-## Talks
+<h2 class="section-heading">Talks</h2><hr />
 
 <section class="event" markdown="1">
 

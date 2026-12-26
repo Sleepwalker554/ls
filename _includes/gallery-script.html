@@ -1,14 +1,16 @@
 {% comment %} Do not use "//" comments here: the production build puts the whole page on one line. {% endcomment %}
 <script>
 /*
-  Endless gallery: each photo slides to the middle, grows, stays for a moment, then makes room for the next one.
+  Endless gallery: each photo slides to the middle while it grows, stays for a moment, then makes room for the next one.
+  The movement is a CSS transition of transforms, which the browser runs smoothly on its own; the script only picks the photo.
+  Copies stand before and after the originals; before leaving a copy, the row jumps to the same original unnoticed.
   Returns a function that undoes everything.
-  Copies stand before and after the originals; on reaching a copy, the position jumps to the same original unnoticed.
 */
 function startGallery(strip) {
   var originals = Array.from(strip.children), count = originals.length;
-  if (!count) return;
-  var HOLD = 4000, SLIDE = 700, STEP = 300, duration = SLIDE, GROW = 2.3, shown = "", still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!count) return function () {};
+  var HOLD = 3000, SLIDE = 700, STEP = 300, GROW = 2.3;
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function copies() {
     return originals.map(function (link) {
       var copy = link.cloneNode(true);
@@ -19,43 +21,8 @@ function startGallery(strip) {
   }
   strip.prepend.apply(strip, copies().concat(copies()));
   strip.append.apply(strip, copies().concat(copies()));
-  var items = Array.from(strip.children), first = 2 * count, index = first, sliding = false, from = 0, start = 0, until = performance.now() + HOLD;
-  var hovered = false, manualUntil = 0, manual = false, frame;
-  function middle(n) { return items[n].offsetLeft - items[0].offsetLeft + items[n].offsetWidth / 2 - strip.clientWidth / 2; }
-  function nearest() {
-    var best = 0;
-    items.forEach(function (item, n) { if (Math.abs(middle(n) - strip.scrollLeft) < Math.abs(middle(best) - strip.scrollLeft)) best = n; });
-    return best;
-  }
-  /* Enlarges photo n and moves its neighbours aside by the width it gains; -1 puts everything back. */
-  function highlight(n) {
-    var width = n < 0 ? 0 : items[n].offsetWidth, state = n + ":" + width + ":" + strip.clientWidth;
-    if (state === shown) return;
-    shown = state;
-    var scale = width ? Math.min(GROW, strip.clientWidth * 0.92 / width) : 1, aside = width * (scale - 1) / 2;
-    items.forEach(function (item, k) {
-      item.classList.toggle("is-current", k === n);
-      item.style.transform = n < 0 ? "" : k === n ? "scale(" + scale + ")" : "translateX(" + (k < n ? -aside : aside) + "px)";
-    });
-  }
-  function slideTo(n, time) {
-    duration = time || SLIDE;
-    if (n !== index) highlight(-1);
-    index = n;
-    from = strip.scrollLeft;
-    start = performance.now();
-    sliding = true;
-  }
-  function turn(by) {
-    var same = first + index % count;
-    if (same !== index) {
-      strip.scrollLeft += middle(same) - middle(index);
-      index = same;
-    }
-    manualUntil = 0;
-    manual = false;
-    slideTo(index + by, STEP);
-  }
+  var items = Array.from(strip.children), first = 2 * count, index = first, x = 0;
+  var hovered = false, drag = null, dragged = false, wheel = 0, wheelTime = 0, arrival = 0, until = performance.now() + HOLD;
   var gallery = document.createElement("div");
   gallery.className = "gallery";
   strip.replaceWith(gallery);
@@ -66,51 +33,105 @@ function startGallery(strip) {
     button.className = "gallery__" + b[0];
     button.setAttribute("aria-label", b[1]);
     button.textContent = b[2];
-    button.addEventListener("click", function () { turn(b[3]); });
+    button.addEventListener("click", function () { move(b[3], STEP); });
     gallery.appendChild(button);
   });
-  function step(now) {
-    frame = requestAnimationFrame(step);
-    if (now < manualUntil) {
-      manual = true;
-      sliding = false;
-      index = nearest();
-      highlight(index);
-      return;
-    }
-    if (manual) { manual = false; slideTo(nearest()); }
-    if (sliding) {
-      var t = Math.min(1, Math.max(0, (now - start) / duration)), eased = t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t);
-      strip.scrollLeft = from + (middle(index) - from) * eased;
-      if (t < 1) return;
-      sliding = false;
-      index = first + index % count;
-      until = now + HOLD;
-    }
-    strip.scrollLeft = middle(index);
-    highlight(index);
-    if (hovered || strip.querySelector(":focus-visible") || document.querySelector("#photo-viewer[open]")) {
-      until = Math.max(until, now + 800);
-    } else if (!still && now > until) {
-      slideTo(index + 1);
-    }
+  /* Puts the current photo in the middle, enlarges it and moves its neighbours aside by the width it gains. */
+  function place(time) {
+    var item = items[index], width = item.offsetWidth;
+    var scale = width ? Math.min(GROW, gallery.clientWidth * 0.92 / width) : 1, aside = width * (scale - 1) / 2;
+    x = gallery.clientWidth / 2 - item.offsetLeft - width / 2;
+    gallery.style.setProperty("--time", (still ? 0 : time) + "ms");
+    strip.style.transform = "translate3d(" + x + "px, 0, 0)";
+    items.forEach(function (other, k) {
+      other.classList.toggle("is-current", k === index);
+      other.style.transform = k === index ? "scale(" + scale + ")" : "translate3d(" + (k < index ? -aside : aside) + "px, 0, 0)";
+    });
   }
+  function settle() {
+    var same = first + index % count;
+    if (same === index) return;
+    index = same;
+    place(0);
+    strip.getBoundingClientRect();
+  }
+  function move(by, time) {
+    var now = performance.now();
+    if (now > arrival || index + by < 1 || index + by > items.length - 2) settle();
+    index += by;
+    place(time);
+    arrival = now + time + 50;
+    until = now + time + HOLD;
+  }
+  var clock = setInterval(function () {
+    var now = performance.now();
+    if (hovered || drag || strip.querySelector(":focus-visible") || document.querySelector("#photo-viewer[open]")) {
+      until = Math.max(until, now + 800);
+    } else if (!still && !document.hidden && now > until) {
+      move(1, SLIDE);
+    }
+  }, 100);
   var listeners = {
     pointerenter: function (event) { if (event.pointerType === "mouse") hovered = true; },
     pointerleave: function () { hovered = false; },
-    touchstart: function () { manualUntil = performance.now() + 1500; },
-    touchmove: function () { manualUntil = performance.now() + 1500; },
-    wheel: function (event) { if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) manualUntil = performance.now() + 800; },
-    focusin: function (event) { var n = items.indexOf(event.target); if (n >= 0 && n !== index) slideTo(n); }
+    pointerdown: function (event) {
+      dragged = false;
+      if (event.pointerType !== "mouse") drag = { start: event.clientX, by: 0 };
+    },
+    pointermove: function (event) {
+      if (!drag) return;
+      drag.by = event.clientX - drag.start;
+      if (Math.abs(drag.by) > 8) dragged = true;
+      gallery.style.setProperty("--time", "0ms");
+      strip.style.transform = "translate3d(" + (x + drag.by) + "px, 0, 0)";
+    },
+    pointerup: function () {
+      if (!drag) return;
+      var by = drag.by, steps = Math.abs(by) > 40 ? Math.max(1, Math.round(Math.abs(by) / 200)) : 0;
+      drag = null;
+      if (dragged) move(by > 0 ? -steps : steps, STEP);
+    },
+    pointercancel: function () {
+      if (!drag) return;
+      drag = null;
+      place(STEP);
+    },
+    click: function (event) {
+      if (!dragged) return;
+      dragged = false;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    },
+    wheel: function (event) {
+      if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+      event.preventDefault();
+      var now = performance.now();
+      if (now - wheelTime > 250) wheel = 0;
+      wheelTime = now;
+      wheel += event.deltaX;
+      if (Math.abs(wheel) < 80) return;
+      move(wheel > 0 ? 1 : -1, STEP);
+      wheel = 0;
+    },
+    focusin: function (event) {
+      var n = items.indexOf(event.target);
+      if (n >= 0 && n !== index && event.target.matches(":focus-visible")) move(n - index, STEP);
+    }
   };
-  Object.keys(listeners).forEach(function (name) { strip.addEventListener(name, listeners[name], { passive: true }); });
-  frame = requestAnimationFrame(step);
+  Object.keys(listeners).forEach(function (name) { strip.addEventListener(name, listeners[name], { passive: false, capture: name === "click" }); });
+  function unscroll() { gallery.scrollLeft = 0; }
+  gallery.addEventListener("scroll", unscroll);
+  var resize = new ResizeObserver(function () { place(0); });
+  resize.observe(gallery);
+  resize.observe(strip);
+  place(0);
   return function () {
-    cancelAnimationFrame(frame);
-    Object.keys(listeners).forEach(function (name) { strip.removeEventListener(name, listeners[name]); });
-    highlight(-1);
+    clearInterval(clock);
+    resize.disconnect();
+    Object.keys(listeners).forEach(function (name) { strip.removeEventListener(name, listeners[name], { capture: name === "click" }); });
+    originals.forEach(function (item) { item.classList.remove("is-current"); item.style.transform = ""; });
+    strip.style.transform = "";
     strip.replaceChildren.apply(strip, originals);
-    strip.scrollLeft = 0;
     gallery.remove();
   };
 }
