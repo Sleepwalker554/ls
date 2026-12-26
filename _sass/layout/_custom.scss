@@ -180,7 +180,6 @@ a:active {
 }
 
 /* All pages: use the empty space on the right */
-.page:has(.timeline),
 .page:has(.event),
 .page:has(.travel-map-frame),
 .archive:has(.event) {
@@ -904,6 +903,7 @@ a:active {
 
   span {
     display: block;
+    text-wrap: balance; // lines of similar length
   }
 
   .timeline__dates {
@@ -941,35 +941,80 @@ a:active {
   }
 }
 
-// phones: a line on the left with one box under the other
+// phones: first education, then research, each with its heading and a thin line on the left
 @media (max-width: 767px) {
   .timeline {
-    padding-left: 22px;
-    border-left: 3px solid var(--line);
+    --gap: 10px;
+    --dot: 20px; // from the top of a box to the middle of its dot
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    margin-top: 1.5em;
+    font-size: 0.78em;
   }
 
   .timeline__axis {
-    display: none;
+    display: contents; // the two headings are placed between the boxes
+  }
+
+  .timeline__label {
+    font-size: 1.2em;
+
+    & + & {
+      order: 2;
+      margin-top: 0.8em;
+    }
   }
 
   .timeline__item {
     position: relative;
+    padding-left: 22px;
 
-    & + & {
-      margin-top: 1em;
-    }
-
-    &::before {
+    // dot
+    &::after {
       content: "";
       position: absolute;
-      top: 1.3em;
-      left: -31px;
+      top: calc(var(--dot) - 5px);
+      left: 3px;
       box-sizing: border-box;
-      width: 15px;
-      height: 15px;
-      background: var(--global-bg-color);
-      border: 3px solid var(--line);
+      width: 10px;
+      height: 10px;
+      background: var(--line);
       border-radius: 50%;
+    }
+  }
+
+  .timeline__item--education {
+    order: 1;
+  }
+
+  .timeline__item--research {
+    order: 3;
+  }
+
+  // line to the next dot of the same group
+  .timeline__item--education:has(~ .timeline__item--education)::before,
+  .timeline__item--research:has(~ .timeline__item--research)::before {
+    content: "";
+    position: absolute;
+    top: var(--dot);
+    left: 7px;
+    width: 2px;
+    height: calc(100% + var(--gap));
+    background: var(--line);
+    opacity: 0.4;
+  }
+
+  .page__content a.timeline__box {
+    gap: 0.9em;
+    max-width: calc(19.5em + 76px); // only as wide as the text
+    padding: 0.8em 0.9em;
+
+    img {
+      width: 40px;
+      height: 40px;
+      padding: 2px;
     }
   }
 }
@@ -1050,6 +1095,7 @@ a:active {
 
   .timeline__item--education {
     grid-row: 1;
+    align-self: end; // each box is as high as its own text
 
     &::before {
       top: calc(100% - 2px);
@@ -1064,6 +1110,7 @@ a:active {
     --at: 85%;
 
     grid-row: 3;
+    align-self: start;
 
     &::before {
       bottom: calc(100% - 2px);
@@ -1072,6 +1119,49 @@ a:active {
     &::after {
       bottom: calc(100% + var(--half) - 9px);
     }
+  }
+}
+
+// computers and tablets: small boxes, only as wide as their text; the arrow has the full width
+@media (min-width: 768px) {
+  .timeline {
+    --half: 40px;
+
+    font-size: 0.72em;
+    column-gap: 32px;
+  }
+
+  .page__content a.timeline__box {
+    gap: 0.9em;
+    padding: 0.7em 0.9em;
+
+    img {
+      width: 42px;
+      height: 42px;
+      padding: 2px;
+    }
+  }
+
+  .timeline__item {
+    justify-self: start; // each box is as wide as its own text
+    max-width: calc(19.5em + 76px);
+  }
+
+  .timeline__item--shift {
+    margin-left: clamp(0px, calc(100% - 320px), 48px); // none if the column has no room
+  }
+
+  .timeline__item::after {
+    width: 14px;
+    height: 14px;
+  }
+
+  .timeline__item--education::after {
+    top: calc(100% + var(--half) - 7px);
+  }
+
+  .timeline__item--research::after {
+    bottom: calc(100% + var(--half) - 7px);
   }
 }
 

@@ -3,18 +3,19 @@ permalink: /
 title: "About Me"
 hide_title: true
 author_profile: true
-# boxes of the timeline below the text, in order of time; "side" is education (above the line) or research (below it)
+# boxes of the timeline below the text, in order of time; "side" is education (above the line) or research (below it); <br> starts a new line, so that the boxes can be narrow
 timeline:
   - side: education
     dates: "Sep 2021 – Jun 2025"
     title: "Dalian University of Technology"
-    text: "Bachelor of Engineering, Digital Media Technology"
+    text: "Bachelor of Engineering,<br>Digital Media Technology"
     place: "Dalian, Liaoning, China"
     logo: "dut-seal.png"
     url: "https://en.dlut.edu.cn/"
   - side: research
+    shift: true # a little to the right of the box above
     dates: "Feb 2024 – May 2025"
-    title: "Research Assistant, Dalian University of Technology"
+    title: "Research Assistant,<br>Dalian University of Technology"
     text: "Advisor: Prof. Qiufen Xia"
     points: ["Optimize serverless cold-start latency", "First-author paper and a granted patent"]
     logo: "dut-seal.png"
@@ -22,14 +23,15 @@ timeline:
   - side: education
     dates: "Aug 2025 – May 2027 (Expected)"
     title: "Johns Hopkins University"
-    text: "Master of Science in Engineering, Electrical and Computer Engineering"
+    text: "Master of Science in Engineering,<br>Electrical and Computer Engineering"
     place: "Baltimore, MD, USA"
     logo: "jhu-shield.png"
     url: "https://engineering.jhu.edu/ece/"
   - side: research
+    shift: true
     dates: "Aug 2025 – Present"
-    title: "Research Assistant, Johns Hopkins University"
-    text: "Center for Language and Speech Processing (CLSP)"
+    title: "Research Assistant,<br>Johns Hopkins University"
+    text: "Center for Language and<br>Speech Processing (CLSP)"
     advisor: "Advisor: Prof. Berrak Sisman"
     points: ["Speech and Language Processing", "AI for Health"]
     logo: "clsp-mark.png"
