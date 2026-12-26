@@ -28,7 +28,7 @@ aacl_photos:
 
 {% include base_path %}
 
-<h2 class="section-heading">Conferences</h2><hr />
+<h2 class="section-heading">Conference Attendance</h2><hr />
 
 <section class="event" markdown="1">
 
@@ -37,6 +37,7 @@ aacl_photos:
 *December 13–16, 2026, Palermo, Italy*
 
 At the [2026 IEEE Workshop on Spoken Language Technology](https://attend.ieee.org/slt-2026/), I presented a poster on our paper [Emotion Across Speech and Faces: Shared Affective Mechanisms in Multimodal Foundation Models](https://arxiv.org/abs/2608.17102).
+{: .event__about}
 
 <p class="link-buttons">{% include link-button.html name="Poster" url="/Conference/SLT/SLT_Poster.pdf" %}</p>
 
@@ -58,6 +59,7 @@ At the [2026 IEEE Workshop on Spoken Language Technology](https://attend.ieee.or
 *November 6–10, 2026, Hengqin, China*
 
 At the [5th AACL & 15th IJCNLP](https://2026.aaclnet.org/), I gave an oral presentation of our main conference paper [Cleaner Speech, Weaker Generalization: Revisiting Pitt-Derived Benchmarks for Alzheimer's Disease Detection](https://aclanthology.org/2026.aacl-long.62/).
+{: .event__about}
 
 <p class="link-buttons">{% include link-button.html name="Poster" url="/Conference/AACL/AACL_Poster.pdf" %}{% include link-button.html name="Slides" url="/Conference/AACL/AACL_Presentation.pdf" %}</p>
 
@@ -81,6 +83,7 @@ At the [5th AACL & 15th IJCNLP](https://2026.aaclnet.org/), I gave an oral prese
 *April 24, 2026, Baltimore, MD*
 
 I gave a talk at the [Center for Language and Speech Processing (CLSP)](https://www.clsp.jhu.edu/) titled [Improving Cross-Domain Robustness of Speech-Based Alzheimer's Disease Detection with Unsupervised Domain Adaptation](https://www.clsp.jhu.edu/events/improving-cross-domain-robustness-of-speech-based-alzheimers-disease-detection-with-unsupervised-domain-adaptation-luqi-sun-april-24-2026/).
+{: .event__about}
 
 <p class="link-buttons">{% include link-button.html name="Slides" url="/Conference/Talk/CLSP_Seminar.pdf" %}</p>
 

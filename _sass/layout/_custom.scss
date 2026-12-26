@@ -658,7 +658,8 @@ a:active {
   right: 8px;
 }
 
-/* The photos only appear in the card */
+/* The sentence about the event and the photos only appear in the card */
+.event--clickable > .event__about,
 .event--clickable > .photo-strip {
   display: none;
 }
