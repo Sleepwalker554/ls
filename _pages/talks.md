@@ -40,7 +40,8 @@ At the [2026 IEEE Workshop on Spoken Language Technology](https://attend.ieee.or
 
 <p class="link-buttons">{% include link-button.html name="Poster" url="/Conference/SLT/SLT_Poster.pdf" %}</p>
 
-<div class="pdf-viewer" data-pdf="{{ base_path }}/Conference/SLT/SLT_Poster.pdf?v={{ site.time | date: '%s' }}" tabindex="0" role="region" aria-label="IEEE SLT 2026 poster"><p>Loading…</p></div>
+{% comment %} An image made from the PDF: drawing the PDF itself on every visit is slow. If the PDF changes, make the image again. {% endcomment %}
+<div class="pdf-viewer" style="--page-ratio: 2600 / 2600" tabindex="0" role="region" aria-label="IEEE SLT 2026 poster"><div class="pdf-viewer__page"><img src="{{ base_path }}/Conference/SLT/SLT_Poster.webp" width="2600" height="2600" alt="IEEE SLT 2026 poster"></div></div>
 
 <div class="photo-strip" tabindex="0" role="region" aria-label="IEEE SLT 2026 photos">
 {% for photo in page.slt_photos %}<a href="{{ base_path }}/Conference/SLT/image/{{ photo.file }}" title="{{ photo.alt }}"><img src="{{ base_path }}/Conference/SLT/image/{{ photo.file }}" alt="{{ photo.alt }}"></a>
@@ -60,7 +61,8 @@ At the [5th AACL & 15th IJCNLP](https://2026.aaclnet.org/), I gave an oral prese
 
 <p class="link-buttons">{% include link-button.html name="Poster" url="/Conference/AACL/AACL_Poster.pdf" %}{% include link-button.html name="Slides" url="/Conference/AACL/AACL_Presentation.pdf" %}</p>
 
-<div class="pdf-viewer" data-pdf="{{ base_path }}/Conference/AACL/AACL_Poster.pdf?v={{ site.time | date: '%s' }}" tabindex="0" role="region" aria-label="AACL-IJCNLP 2026 poster"><p>Loading…</p></div>
+{% comment %} An image made from the PDF: drawing the PDF itself on every visit is slow. If the PDF changes, make the image again. {% endcomment %}
+<div class="pdf-viewer" style="--page-ratio: 2600 / 3676" tabindex="0" role="region" aria-label="AACL-IJCNLP 2026 poster"><div class="pdf-viewer__page"><img src="{{ base_path }}/Conference/AACL/AACL_Poster.webp" width="2600" height="3676" alt="AACL-IJCNLP 2026 poster"></div></div>
 
 <div class="photo-strip" tabindex="0" role="region" aria-label="AACL-IJCNLP 2026 photos">
 {% for photo in page.aacl_photos %}<a href="{{ base_path }}/Conference/AACL/image/{{ photo.file }}" title="{{ photo.alt }}"><img src="{{ base_path }}/Conference/AACL/image/{{ photo.file }}" alt="{{ photo.alt }}"></a>

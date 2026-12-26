@@ -104,7 +104,8 @@ a:active {
   overflow-y: auto;
   border: 1px solid var(--global-border-color);
 
-  canvas {
+  canvas,
+  img {
     display: block;
     width: 100%;
     height: auto;
@@ -1127,8 +1128,9 @@ a:active {
   .timeline {
     --half: 40px;
 
+    grid-template-columns: auto auto; // the wider boxes get more room
     font-size: 0.72em;
-    column-gap: 32px;
+    column-gap: 28px;
   }
 
   .page__content a.timeline__box {
@@ -1144,11 +1146,14 @@ a:active {
 
   .timeline__item {
     justify-self: start; // each box is as wide as its own text
-    max-width: calc(19.5em + 76px);
   }
 
   .timeline__item--shift {
-    margin-left: clamp(0px, calc(100% - 320px), 48px); // none if the column has no room
+    margin-left: 40px;
+
+    @media (min-width: 925px) and (max-width: 1279px) {
+      margin-left: 0; // no room next to the sidebar
+    }
   }
 
   .timeline__item::after {

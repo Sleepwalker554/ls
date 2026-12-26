@@ -31,7 +31,7 @@ timeline:
     shift: true
     dates: "Aug 2025 – Present"
     title: "Research Assistant,<br>Johns Hopkins University"
-    text: "Center for Language and<br>Speech Processing (CLSP)"
+    text: "Center for Language and Speech Processing (CLSP)"
     advisor: "Advisor: Prof. Berrak Sisman"
     points: ["Speech and Language Processing", "AI for Health"]
     logo: "clsp-mark.png"
