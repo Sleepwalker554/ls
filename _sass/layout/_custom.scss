@@ -848,3 +848,28 @@ a:active {
     opacity: 1;
   }
 }
+
+/* Computers only: smaller navigation bar, headings, publication panels and film posters */
+@include breakpoint($large) {
+  .greedy-nav {
+    font-size: 0.83em;
+  }
+
+  // "Publications", "Conferences", "Talks", "Film" and "Travel" are as large as "Patents"
+  .archive .page__title,
+  .page__content .section-heading {
+    font-size: $type-size-4;
+  }
+
+  .archive .year-heading {
+    font-size: 1.1em;
+  }
+
+  .publication {
+    font-size: 0.95em;
+  }
+
+  .photo-strip--films {
+    --photo-height: 172px;
+  }
+}
