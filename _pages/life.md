@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "Life"
+hide_title: true
 permalink: /life/
 author_profile: true
 film_gallery:
@@ -160,13 +161,37 @@ travel_2026:
     image_path: "travel/26_1_LV.jpg"
     alt: "The Strip, Las Vegas, January 2026"
     title: "The Strip, Las Vegas, January 2026"
+# red dots on the world map: name, latitude, longitude
+places:
+  - ["Shanghai", 31.23, 121.47]
+  - ["Dalian", 38.91, 121.61]
+  - ["Xining", 36.62, 101.78]
+  - ["Chaka Salt Lake, Qinghai", 36.7, 99.1]
+  - ["Dunhuang", 40.14, 94.66]
+  - ["Beijing", 39.9, 116.4]
+  - ["Datong", 40.08, 113.3]
+  - ["Suzhou", 31.3, 120.58]
+  - ["Hangzhou", 30.27, 120.15]
+  - ["Nanjing", 32.06, 118.8]
+  - ["Chongqing", 29.56, 106.55]
+  - ["Wulong", 29.33, 107.76]
+  - ["Hong Kong", 22.32, 114.17]
+  - ["Macau", 22.2, 113.54]
+  - ["Hengqin", 22.12, 113.53]
+  - ["Seoul", 37.57, 126.98]
+  - ["Busan", 35.18, 129.08]
+  - ["Palermo", 38.12, 13.36]
+  - ["Los Angeles", 34.05, -118.24]
+  - ["Las Vegas", 36.17, -115.14]
+  - ["Baltimore", 39.29, -76.61]
+  - ["Washington, D.C.", 38.91, -77.04]
 ---
 
 {% include base_path %}
 
 *All work and no play makes Jack a dull boy.* — English Proverb
 
-## Film
+<h2 class="section-heading">Film</h2><hr />
 
 I love films. I savor every moment spent watching a great movie, and I cherish every second inside a cinema. Films are not only dream-making machines, they also carry the full weight of human philosophical reflection. Through cinema, I explore both the darkest corners of human emotion and the noblest of virtues—the echo of human nature.
 
@@ -194,11 +219,13 @@ To date, I have watched more than 1,400 films, and below are ten of my most belo
 
 > “After the invention of film, human life has been extended at least threefold.” — *Yi Yi*, Edward Yang
 
-## Travel
+<h2 class="section-heading">Travel</h2><hr />
 
 I love traveling. I enjoy stepping into a bustling and unfamiliar city, experiencing people's ways of life and the vibrancy of everyday moments. I also enjoy witnessing magnificent and vast natural landscapes, bearing witness to the beauty of nature. Through traveling, I come to know the world, and through traveling, I come to know myself. So let's hit the road and begin those days between departure and arrival. See you down the road.
 
 Below are some of the cities I have visited and photos I took during the journeys.
+
+{% include travel-map.html %}
 
 {% assign travel = page.travel_2023 | concat: page.travel_2024 | concat: page.travel_2025 | concat: page.travel_2026 | reverse %}
 <div class="photo-grid">

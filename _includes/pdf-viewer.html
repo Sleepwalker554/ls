@@ -1,0 +1,156 @@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+{% comment %}
+Shows the PDF of every .pdf-viewer box (data-pdf) on the page, and enlarges a box in a dialog. Used by the talks and CV pages.
+Each page is drawn only while it is near the visible part of its box, so long slide decks stay light.
+Do not use "//" comments in this script: the production build puts the whole page on one line.
+{% endcomment %}
+<script>
+(function () {
+  if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  }
+  document.querySelectorAll(".pdf-viewer").forEach(function (viewer) {
+    var url = viewer.dataset.pdf;
+    function fail() {
+      viewer.innerHTML = '<p>This file could not be displayed here. <a href="' + url + '">Open PDF</a></p>';
+    }
+    if (!window.pdfjsLib) { fail(); return; }
+    pdfjsLib.getDocument({ url: url, disableAutoFetch: true, disableStream: true }).promise.then(function (doc) {
+      return doc.getPage(1).then(function (first) {
+        var size = first.getViewport({ scale: 1 });
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            var holder = entry.target;
+            holder.wanted = entry.isIntersecting;
+            if (holder.wanted) { draw(holder); } else { holder.innerHTML = ""; }
+          });
+        }, { root: viewer, rootMargin: "100% 0px" });
+        function draw(holder) {
+          var width = viewer.renderWidth || 1800;
+          if (holder.busy || (holder.firstChild && holder.drawnWidth >= width)) return;
+          holder.busy = true;
+          doc.getPage(holder.pageNumber).then(function (page) {
+            var viewport = page.getViewport({ scale: width / page.getViewport({ scale: 1 }).width });
+            var canvas = document.createElement("canvas");
+            canvas.width = Math.floor(viewport.width);
+            canvas.height = Math.floor(viewport.height);
+            return Promise.all([
+              page.render({ canvasContext: canvas.getContext("2d"), viewport: viewport }).promise,
+              viewer.matches(".pdf-viewer--document") ? page.getAnnotations() : []
+            ]).then(function (results) {
+              page.cleanup();
+              if (!holder.wanted) return;
+              holder.replaceChildren(canvas);
+              results[1].forEach(function (item) { if (item.url) holder.appendChild(link(item, viewport)); });
+              holder.drawnWidth = width;
+            });
+          }).catch(function (error) { console.error(error); }).then(function () { holder.busy = false; });
+        }
+        /* A transparent link over the place of a link in the PDF, in percent so that it fits every size. */
+        function link(item, viewport) {
+          var r = viewport.convertToViewportRectangle(item.rect), a = document.createElement("a");
+          a.className = "pdf-viewer__link";
+          a.href = item.url;
+          a.setAttribute("aria-label", item.url.replace(/^mailto:/, ""));
+          if (/^http/.test(item.url)) { a.target = "_blank"; a.rel = "noopener"; }
+          a.style.left = Math.min(r[0], r[2]) / viewport.width * 100 + "%";
+          a.style.top = Math.min(r[1], r[3]) / viewport.height * 100 + "%";
+          a.style.width = Math.abs(r[2] - r[0]) / viewport.width * 100 + "%";
+          a.style.height = Math.abs(r[3] - r[1]) / viewport.height * 100 + "%";
+          return a;
+        }
+        viewer.redraw = function () {
+          Array.from(viewer.children).forEach(function (holder) { if (holder.wanted) draw(holder); });
+        };
+        viewer.style.setProperty("--page-ratio", size.width / size.height);
+        viewer.innerHTML = "";
+        for (var n = 1; n <= doc.numPages; n++) {
+          var holder = document.createElement("div");
+          holder.className = "pdf-viewer__page";
+          holder.style.aspectRatio = size.width + " / " + size.height;
+          holder.pageNumber = n;
+          viewer.appendChild(holder);
+          observer.observe(holder);
+        }
+      });
+    }).catch(fail);
+  });
+})();
+</script>
+
+<dialog id="pdf-dialog" class="photo-viewer pdf-dialog" aria-label="Enlarged document">
+  <div class="pdf-dialog__box"></div>
+  <p class="photo-viewer__caption"></p>
+  <button type="button" class="photo-viewer__prev" aria-label="Previous page">&#8249;</button>
+  <button type="button" class="photo-viewer__next" aria-label="Next page">&#8250;</button>
+</dialog>
+{% comment %}
+A click on a box moves the box itself into the dialog, and back again on closing, so the pages already loaded and the reading position are kept.
+Inside a .pdf-panel, a click anywhere except the links does the same. A box in an event panel only scrolls: there, a click opens the event card.
+{% endcomment %}
+<script>
+(function () {
+  var dialog = document.getElementById("pdf-dialog");
+  if (!dialog.showModal) return;
+  var box = dialog.querySelector(".pdf-dialog__box"), caption = dialog.querySelector("p");
+  var previous = dialog.querySelector(".photo-viewer__prev"), next = dialog.querySelector(".photo-viewer__next");
+  var viewer = null, position = 0, placeholder = document.createElement("div");
+  function pageHeight() { return viewer.scrollHeight / viewer.children.length; }
+  function current() { return Math.min(viewer.children.length - 1, Math.round(viewer.scrollTop / pageHeight())); }
+  function label() {
+    if (!dialog.open) return;
+    position = viewer.scrollTop / viewer.scrollHeight;
+    var many = viewer.children.length > 1;
+    previous.hidden = next.hidden = !many;
+    caption.textContent = viewer.getAttribute("aria-label") + (many ? " (" + (current() + 1) + "/" + viewer.children.length + ")" : "");
+  }
+  function move(step) {
+    var n = Math.max(0, Math.min(viewer.children.length - 1, current() + step));
+    viewer.scrollTop = viewer.children[n].offsetTop - viewer.children[0].offsetTop;
+  }
+  function open(target) {
+    var start = target.scrollTop / target.scrollHeight;
+    viewer = target;
+    placeholder.style.height = viewer.offsetHeight + "px";
+    viewer.replaceWith(placeholder);
+    box.appendChild(viewer);
+    dialog.showModal();
+    viewer.scrollTop = start * viewer.scrollHeight;
+    viewer.renderWidth = Math.max(1800, Math.min(3200, Math.round(viewer.children[0].clientWidth * (window.devicePixelRatio || 1))));
+    viewer.redraw();
+    viewer.addEventListener("scroll", label);
+    viewer.focus({ preventScroll: true });
+    label();
+  }
+  document.querySelectorAll(".pdf-viewer").forEach(function (item) {
+    var area = item.closest(".pdf-panel") || item;
+    function ready() { return !viewer && item.redraw && !item.closest(".event--clickable"); }
+    area.addEventListener("click", function (event) {
+      if (ready() && !event.target.closest("a, button")) open(item);
+    });
+    item.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" && event.target === item && ready()) { event.preventDefault(); open(item); }
+    });
+  });
+  previous.addEventListener("click", function () { move(-1); });
+  next.addEventListener("click", function () { move(1); });
+  dialog.addEventListener("click", function (event) {
+    if (event.target.closest("a")) return;
+    var onSlides = viewer && viewer.children.length > 1 && event.target.closest(".pdf-viewer, button");
+    if (!onSlides) dialog.close();
+  });
+  dialog.addEventListener("keydown", function (event) {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    move(event.key === "ArrowLeft" ? -1 : 1);
+  });
+  dialog.addEventListener("close", function () {
+    var item = viewer;
+    item.removeEventListener("scroll", label);
+    viewer = null;
+    placeholder.replaceWith(item);
+    item.scrollTop = position * item.scrollHeight;
+    item.focus({ preventScroll: true });
+  });
+})();
+</script>

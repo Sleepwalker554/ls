@@ -1,0 +1,169 @@
+{% comment %}
+World map with a red dot for each of page.places (name, latitude, longitude).
+The page first shows a plain drawn map; the second script replaces it with a zoomable one (MapLibre, map data from OpenFreeMap, no API key needed). If that fails, the drawn map stays.
+The outline of the land is in world-map.svg, made from Natural Earth data (public domain).
+The drawn map shows latitudes 80 to -56, and both directions are linear, so a dot's place follows directly from its coordinates.
+Do not use "//" comments in this script: the production build puts the whole page on one line.
+{% endcomment %}
+<div class="travel-map-frame">
+<div class="travel-map" id="travel-map" role="img" aria-label="World map of the places I have visited: {% for place in page.places %}{{ place[0] | escape }}{% unless forloop.last %}; {% endunless %}{% endfor %}">
+{% include world-map.svg %}
+{% for place in page.places %}<span class="travel-map__dot" data-name="{{ place[0] | escape }}" style="left:{{ place[2] | plus: 180.0 | divided_by: 3.6 | round: 2 }}%;top:{{ 80.0 | minus: place[1] | divided_by: 1.36 | round: 2 }}%"></span>
+{% endfor %}<span class="travel-map__label" hidden></span>
+</div>
+<div class="travel-map-live" id="travel-map-live" hidden></div>
+</div>
+<script>
+(function () {
+  var map = document.getElementById("travel-map"), label = map.querySelector(".travel-map__label");
+  var dots = Array.from(map.querySelectorAll(".travel-map__dot"));
+  /* Names the dot next to the pointer, together with the dots that overlap it. */
+  function show(event) {
+    var box = map.getBoundingClientRect(), reach = event.pointerType === "touch" ? 14 : 8;
+    var x = event.clientX - box.left, y = event.clientY - box.top;
+    var near = dots.map(function (dot) {
+      return { dot: dot, x: dot.offsetLeft, y: dot.offsetTop, distance: Math.hypot(dot.offsetLeft - x, dot.offsetTop - y) };
+    }).filter(function (d) { return d.distance <= reach; }).sort(function (a, b) { return a.distance - b.distance; });
+    near = near.filter(function (d) { return Math.hypot(d.x - near[0].x, d.y - near[0].y) <= 5; });
+    dots.forEach(function (dot) { dot.classList.toggle("is-near", near.some(function (d) { return d.dot === dot; })); });
+    label.hidden = !near.length;
+    if (!near.length) return;
+    label.textContent = near.map(function (d) { return d.dot.dataset.name; }).join(" \u00b7 ");
+    var half = label.offsetWidth / 2;
+    label.style.left = Math.max(half, Math.min(box.width - half, near[0].x)) + "px";
+    label.style.top = Math.min.apply(null, near.map(function (d) { return d.y; })) + "px";
+  }
+  function hide() {
+    label.hidden = true;
+    dots.forEach(function (dot) { dot.classList.remove("is-near"); });
+  }
+  map.addEventListener("pointermove", function (event) { if (event.pointerType !== "touch") show(event); });
+  map.addEventListener("pointerleave", function (event) { if (event.pointerType !== "touch") hide(); });
+  map.addEventListener("click", show);
+  document.addEventListener("click", function (event) { if (!map.contains(event.target)) hide(); });
+})();
+</script>
+<script>
+(function () {
+  var drawn = document.getElementById("travel-map"), box = document.getElementById("travel-map-live");
+  var library = "https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.0/maplibre-gl.min";
+  var places = {
+    type: "FeatureCollection",
+    features: {{ page.places | jsonify }}.map(function (p) {
+      return { type: "Feature", properties: { name: p[0] }, geometry: { type: "Point", coordinates: [p[2], p[1]] } };
+    })
+  };
+  /* Colours like those of Google Maps: teal water, mint green land that turns pale grey in the cities, blue-grey roads. */
+  function recolor(layer) {
+    var id = layer.id, paint = layer.paint = layer.paint || {};
+    if (id === "background") paint["background-color"] = ["interpolate", ["linear"], ["zoom"], 4, "#c9f2d9", 8, "#f3f5f4"];
+    else if (id === "natural_earth") paint["raster-opacity"] = ["interpolate", ["linear"], ["zoom"], 0, 0.3, 6, 0];
+    else if (id === "water") paint["fill-color"] = "#90daee";
+    else if (/^(park|landcover_wood|landcover_grass)$/.test(id)) { paint["fill-color"] = "#c3f1d5"; paint["fill-opacity"] = 0.8; delete paint["fill-outline-color"]; }
+    else if (id === "landcover_sand") paint["fill-color"] = "#f5f0e4";
+    else if (id === "landuse_residential") paint["fill-color"] = "#eceff1";
+    else if (layer.type === "line" && /^waterway/.test(id)) paint["line-color"] = "#90daee";
+    else if (layer.type === "line" && /^(road|bridge|tunnel)/.test(id) && !/rail|path/.test(id)) {
+      var main = /motorway|trunk/.test(id);
+      paint["line-color"] = /casing/.test(id) ? (main ? "#7f98b3" : "#c9d3dd") : (main ? "#a3b7cc" : /primary/.test(id) ? "#c5d1de" : "#dde4eb");
+    }
+    else if (layer.type === "symbol" && /^water/.test(id)) { paint["text-color"] = "#3d8ba0"; paint["text-halo-color"] = "rgba(255, 255, 255, 0.5)"; }
+    else if (/^label/.test(id)) { paint["text-color"] = "#3c4043"; paint["text-halo-color"] = "#fff"; }
+  }
+  /* The ready-made style with English names, without border lines, and with the red dots on top. */
+  function style() {
+    return fetch("https://tiles.openfreemap.org/styles/liberty").then(function (answer) {
+      if (!answer.ok) throw new Error("Map style: " + answer.status);
+      return answer.json();
+    }).then(function (s) {
+      s.layers = s.layers.filter(function (layer) { return layer.id.indexOf("boundary") !== 0; });
+      s.layers.forEach(function (layer) {
+        if (layer.layout && JSON.stringify(layer.layout["text-field"] || "").indexOf("name") > -1) {
+          layer.layout["text-field"] = ["coalesce", ["get", "name_en"], ["get", "name:latin"], ["get", "name"]];
+        }
+      });
+      s.layers.forEach(recolor);
+      s.sources.places = { type: "geojson", data: places };
+      s.layers.push({ id: "places", type: "circle", source: "places", paint: {
+        "circle-color": "#e02424", "circle-stroke-color": "#fff", "circle-stroke-width": 1,
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 4, 5, 7, 10, 9]
+      } });
+      return s;
+    });
+  }
+  function start(firstStyle) {
+    box.hidden = false;
+    box.classList.add("is-loading");
+    var home = { center: [15, 30], zoom: Math.log2(box.clientWidth / 512) };
+    var map = new maplibregl.Map({
+      container: box, style: firstStyle, center: home.center, zoom: home.zoom, minZoom: Math.min(0, home.zoom), maxZoom: 16,
+      cooperativeGestures: true, dragRotate: false, pitchWithRotate: false, attributionControl: { compact: true }
+    });
+    map.touchZoomRotate.disableRotation();
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    map.addControl(new maplibregl.FullscreenControl(), "top-right");
+    map.addControl({
+      onAdd: function () {
+        var group = document.createElement("div"), button = document.createElement("button");
+        group.className = "maplibregl-ctrl maplibregl-ctrl-group";
+        button.type = "button";
+        button.title = "Show the whole world";
+        button.setAttribute("aria-label", button.title);
+        button.innerHTML = '<i class="fas fa-globe" aria-hidden="true"></i>';
+        button.addEventListener("click", function () { popup.remove(); map.flyTo({ center: home.center, zoom: Math.log2(box.clientWidth / 512) }); });
+        group.appendChild(button);
+        this.group = group;
+        return group;
+      },
+      onRemove: function () { this.group.remove(); }
+    }, "top-right");
+    var popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 10, className: "travel-map-popup" });
+    function near(point, reach) {
+      if (!map.getLayer("places")) return [];
+      return map.queryRenderedFeatures([[point.x - reach, point.y - reach], [point.x + reach, point.y + reach]], { layers: ["places"] });
+    }
+    function show(found) {
+      var names = found.map(function (f) { return f.properties.name; }).filter(function (n, i, all) { return all.indexOf(n) === i; });
+      popup.setLngLat(found[0].geometry.coordinates).setText(names.join(" \u00b7 ")).addTo(map);
+    }
+    map.on("mousemove", function (event) {
+      var found = near(event.point, 3);
+      map.getCanvas().style.cursor = found.length ? "pointer" : "";
+      if (found.length) { show(found); } else { popup.remove(); }
+    });
+    map.on("mouseout", function () { popup.remove(); });
+    /* A click on a dot zooms in on it, or on the group of dots that overlap there. */
+    map.on("click", function (event) {
+      var found = near(event.point, window.matchMedia("(hover: none)").matches ? 5 : 3);
+      popup.remove();
+      if (!found.length) return;
+      var area = new maplibregl.LngLatBounds();
+      found.forEach(function (f) { area.extend(f.geometry.coordinates); });
+      if (found.length === 1) show(found);
+      map.fitBounds(area, { padding: 60, maxZoom: Math.max(9, map.getZoom()) });
+    });
+    map.once("load", function () {
+      drawn.hidden = true;
+      box.classList.remove("is-loading");
+      box.travelMap = map;
+      /* On phones the source note starts folded behind its "i" button, so it does not cover the map. */
+      var note = box.querySelector(".maplibregl-ctrl-attrib");
+      if (note && box.clientWidth < 500) { note.classList.remove("maplibregl-compact-show"); note.removeAttribute("open"); }
+    });
+  }
+  function fail(error) { console.error(error); box.hidden = true; }
+  /* The library is large, so it is only loaded when the map is about to come into view. */
+  new IntersectionObserver(function (entries, observer) {
+    if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+    observer.disconnect();
+    var css = document.createElement("link"), script = document.createElement("script");
+    css.rel = "stylesheet";
+    css.href = library + ".css";
+    script.src = library + ".js";
+    var ready = [css, script].map(function (part) {
+      return new Promise(function (done, failed) { part.onload = done; part.onerror = failed; document.head.appendChild(part); });
+    });
+    Promise.all(ready.concat(style())).then(function (results) { start(results[2]); }).catch(fail);
+  }, { rootMargin: "500px 0px" }).observe(drawn);
+})();
+</script>
