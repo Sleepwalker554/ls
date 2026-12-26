@@ -181,6 +181,7 @@ a:active {
 }
 
 /* All pages: use the empty space on the right */
+.page:has(.timeline),
 .page:has(.event),
 .page:has(.travel-map-frame),
 .archive:has(.event) {
