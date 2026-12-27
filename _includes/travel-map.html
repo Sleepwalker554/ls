@@ -95,17 +95,17 @@ Do not use "//" comments in this script: the production build puts the whole pag
   function start(firstStyle) {
     box.hidden = false;
     box.classList.add("is-loading");
-    /* The zoom at which the world is exactly as wide as the map. It is also the smallest zoom, so no country shows twice.
+    /* The zoom at which the world is exactly as wide as the map (or as high, if the map is higher than wide). It is also the smallest zoom, so no country shows twice.
        The bounds make the map stop at its left and right edges, in the Atlantic, instead of going round and round.
        They are a hair less than 360 degrees wide, as the library takes exactly 360 for zero. */
-    function worldZoom() { return Math.log2(box.clientWidth / 512); }
+    function worldZoom() { return Math.log2(Math.max(box.clientWidth, box.clientHeight) / 512); }
     var home = { center: [155, 30], zoom: worldZoom() };
     var map = new maplibregl.Map({
-      container: box, style: firstStyle, center: home.center, zoom: home.zoom, minZoom: home.zoom, maxZoom: 16, maxBounds: [[-25, -85], [334.999, 85]],
+      container: box, style: firstStyle, center: home.center, zoom: home.zoom, minZoom: home.zoom, maxZoom: 16, maxBounds: [[-25, -85.05], [334.999, 85.05]],
       cooperativeGestures: true, dragRotate: false, pitchWithRotate: false, attributionControl: { compact: true }
     });
     map.touchZoomRotate.disableRotation();
-    /* The width changes with the window and in full screen; a map that showed the whole world keeps doing so. */
+    /* The size changes with the window and when the map is enlarged; a map that showed the whole world keeps doing so. */
     map.on("resize", function () {
       if (!box.clientWidth) return;
       var whole = map.getZoom() <= map.getMinZoom() + 0.01;
@@ -115,11 +115,45 @@ Do not use "//" comments in this script: the production build puts the whole pag
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     /* Rounding can leave the zoom a hair above its minimum, so the minus button is greyed out here. */
     var minus = box.querySelector(".maplibregl-ctrl-zoom-out");
-    map.on("zoom", function () {
+    function greyOut() {
       minus.disabled = map.getZoom() <= map.getMinZoom() + 0.001;
       minus.setAttribute("aria-disabled", minus.disabled);
-    });
-    map.addControl(new maplibregl.FullscreenControl(), "top-right");
+    }
+    map.on("zoom", greyOut);
+    greyOut();
+    /* Enlarges the map to the browser window, not to the whole screen as the library's own button does.
+       As a popover the map lies above everything else on the page without being moved in it. */
+    map.addControl({
+      onAdd: function () {
+        var group = this.group = document.createElement("div"), button = document.createElement("button");
+        group.className = "maplibregl-ctrl maplibregl-ctrl-group";
+        button.type = "button";
+        button.innerHTML = '<span class="maplibregl-ctrl-icon" aria-hidden="true"></span>';
+        function name(full) {
+          button.className = full ? "maplibregl-ctrl-shrink" : "maplibregl-ctrl-fullscreen";
+          button.title = full ? "Back to the page" : "Enlarge the map";
+          button.setAttribute("aria-label", button.title);
+        }
+        function toggle() {
+          var full = box.classList.toggle("is-full");
+          if (box.showPopover) {
+            if (full) { box.popover = "manual"; box.showPopover(); } else { box.hidePopover(); box.removeAttribute("popover"); }
+          }
+          /* Without a page to scroll, the wheel and one finger move the map directly. */
+          map.cooperativeGestures[full ? "disable" : "enable"]();
+          name(full);
+          map.resize();
+        }
+        name(false);
+        button.addEventListener("click", toggle);
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && box.classList.contains("is-full")) toggle();
+        });
+        group.appendChild(button);
+        return group;
+      },
+      onRemove: function () { this.group.remove(); }
+    }, "top-right");
     map.addControl({
       onAdd: function () {
         var group = document.createElement("div"), button = document.createElement("button");

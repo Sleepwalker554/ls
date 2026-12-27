@@ -794,6 +794,25 @@ a:active {
   }
 }
 
+/* The map enlarged to the browser window */
+.travel-map-live.is-full {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+html:has(.travel-map-live.is-full) {
+  overflow: hidden;
+}
+
 .travel-map-popup .maplibregl-popup-content {
   padding: 0.35em 0.8em;
   color: #222;
