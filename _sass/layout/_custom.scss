@@ -1147,8 +1147,7 @@ a:active {
   .timeline__item--research {
     --at: 85%;
 
-    grid-row: 3;
-    align-self: start;
+    grid-row: 3; // both boxes are as high as the higher one
 
     &::before {
       bottom: calc(100% - 2px);
@@ -1183,6 +1182,23 @@ a:active {
 
   .timeline__item {
     justify-self: start; // each box is as wide as its own text
+  }
+
+  // the lines spread over the height of the box, so that a box with fewer lines has no gap at the bottom
+  .timeline__item--research .timeline__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .timeline__item--education {
+    min-width: 280px; // wider than the text of both boxes, so that they have the same width
+  }
+
+  .timeline__item--research {
+    @include breakpoint($large) {
+      min-width: 320px; // the first box is a little wider than its text, closer to the second one
+    }
   }
 
   .timeline__item--shift {
