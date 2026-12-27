@@ -39,7 +39,9 @@ aacl_photos:
 At the [2026 IEEE Workshop on Spoken Language Technology](https://attend.ieee.org/slt-2026/), I presented a poster on our paper [Emotion Across Speech and Faces: Shared Affective Mechanisms in Multimodal Foundation Models](https://arxiv.org/abs/2608.17102).
 {: .event__card-only}
 
-<p class="link-buttons">{% include link-button.html name="Poster" url="/Conference/SLT/SLT_Poster.pdf" %}</p>
+<p class="event__type">Poster Presentation</p>
+
+<p class="link-buttons event__card-only">{% include link-button.html name="Poster" url="/Conference/SLT/SLT_Poster.pdf" %}</p>
 
 {% comment %} An image made from the PDF: drawing the PDF itself on every visit is slow. If the PDF changes, make the image again. {% endcomment %}
 <div class="pdf-viewer" style="--page-ratio: 2600 / 2600" tabindex="0" role="region" aria-label="IEEE SLT 2026 poster"><div class="pdf-viewer__page"><img src="{{ base_path }}/Conference/SLT/SLT_Poster.webp" width="2600" height="2600" alt="IEEE SLT 2026 poster"></div></div>
@@ -61,7 +63,9 @@ At the [2026 IEEE Workshop on Spoken Language Technology](https://attend.ieee.or
 At the [5th AACL & 15th IJCNLP](https://2026.aaclnet.org/), I gave an oral presentation of our main conference paper [Cleaner Speech, Weaker Generalization: Revisiting Pitt-Derived Benchmarks for Alzheimer's Disease Detection](https://aclanthology.org/2026.aacl-long.62/).
 {: .event__card-only}
 
-<p class="link-buttons">{% include link-button.html name="Slides" url="/Conference/AACL/AACL_Presentation.pdf" %}{% include link-button.html name="Poster" url="/Conference/AACL/AACL_Poster.pdf" %}</p>
+<p class="event__type">Oral Presentation</p>
+
+<p class="link-buttons event__card-only">{% include link-button.html name="Slides" url="/Conference/AACL/AACL_Presentation.pdf" %}{% include link-button.html name="Poster" url="/Conference/AACL/AACL_Poster.pdf" %}</p>
 
 <div class="pdf-viewer pdf-viewer--slides event__card-only" data-pdf="{{ base_path }}/Conference/AACL/AACL_Presentation.pdf?v={{ site.time | date: '%s' }}" tabindex="0" role="region" aria-label="AACL-IJCNLP 2026 slides"><p>Loading…</p></div>
 
@@ -87,7 +91,9 @@ At the [5th AACL & 15th IJCNLP](https://2026.aaclnet.org/), I gave an oral prese
 I gave a talk at the [Center for Language and Speech Processing (CLSP)](https://www.clsp.jhu.edu/) titled [Improving Cross-Domain Robustness of Speech-Based Alzheimer's Disease Detection with Unsupervised Domain Adaptation](https://www.clsp.jhu.edu/events/improving-cross-domain-robustness-of-speech-based-alzheimers-disease-detection-with-unsupervised-domain-adaptation-luqi-sun-april-24-2026/).
 {: .event__card-only}
 
-<p class="link-buttons">{% include link-button.html name="Slides" url="/Conference/Talk/CLSP_Seminar.pdf" %}</p>
+<p class="event__type">Speaker</p>
+
+<p class="link-buttons event__card-only">{% include link-button.html name="Slides" url="/Conference/Talk/CLSP_Seminar.pdf" %}</p>
 
 <div class="pdf-viewer pdf-viewer--slides" data-pdf="{{ base_path }}/Conference/Talk/CLSP_Seminar.pdf?v={{ site.time | date: '%s' }}" tabindex="0" role="region" aria-label="CLSP Seminar slides"><p>Loading…</p></div>
 

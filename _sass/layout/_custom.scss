@@ -567,6 +567,11 @@ a:active {
 
 /* Conferences & Talk: card with all the details of an event */
 .event-dialog {
+  // only on the panel; the card has the buttons instead
+  .event__type {
+    display: none;
+  }
+
   h3 {
     margin: 1.5em 0 0.6em;
     font-size: 1.1em;
@@ -672,6 +677,11 @@ a:active {
   right: 8px;
 }
 
+.event--clickable > .event__type {
+  font-size: 1.15em;
+  font-weight: 700;
+}
+
 /* All conference and talk panels have the same height; the poster or slides box takes the space that is left */
 .event--clickable {
   display: flex;
@@ -691,7 +701,7 @@ a:active {
   }
 }
 
-/* The sentence about the event, the photos and some slides only appear in the card */
+/* The sentence about the event, the buttons, the photos and some slides only appear in the card */
 .event--clickable > .event__card-only,
 .event--clickable > .photo-strip {
   display: none;
