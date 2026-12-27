@@ -74,6 +74,10 @@ travel_2023:
     image_path: "travel/23_8_Gansu.jpg"
     alt: "National Highway, Gansu, August 2023"
     title: "National Highway, Gansu, August 2023"
+  - url: "travel/23_8_Lanzhou.jpg"
+    image_path: "travel/23_8_Lanzhou.jpg"
+    alt: "Lanzhou, August 2023"
+    title: "Lanzhou, August 2023"
 travel_2024:
   - url: "travel/24_2_Macau.jpg"
     image_path: "travel/24_2_Macau.jpg"
@@ -161,13 +165,112 @@ travel_2026:
     image_path: "travel/26_1_LV.jpg"
     alt: "The Strip, Las Vegas, January 2026"
     title: "The Strip, Las Vegas, January 2026"
+  - url: "travel/26_3_Baltimore.jpg"
+    image_path: "travel/26_3_Baltimore.jpg"
+    alt: "Baltimore, March 2026"
+    title: "Baltimore, March 2026"
+  - url: "travel/26_3_DC.jpg"
+    image_path: "travel/26_3_DC.jpg"
+    alt: "Washington D.C., March 2026"
+    title: "Washington D.C., March 2026"
+  - url: "travel/26_5_Seoul.jpg"
+    image_path: "travel/26_5_Seoul.jpg"
+    alt: "Seoul, May 2026"
+    title: "Seoul, May 2026"
+  - url: "travel/26_5_HK.jpg"
+    image_path: "travel/26_5_HK.jpg"
+    alt: "Hong Kong, May 2026"
+    title: "Hong Kong, May 2026"
+  - url: "travel/26_6_Bangkok.jpg"
+    image_path: "travel/26_6_Bangkok.jpg"
+    alt: "Bangkok, Thailand, June 2026"
+    title: "Bangkok, Thailand, June 2026"
+  - url: "travel/26_6_Penang.jpg"
+    image_path: "travel/26_6_Penang.jpg"
+    alt: "Penang, Malaysia, June 2026"
+    title: "Penang, Malaysia, June 2026"
+  - url: "travel/26_6_Kuala_Lumpur.jpg"
+    image_path: "travel/26_6_Kuala_Lumpur.jpg"
+    alt: "Kuala Lumpur, Malaysia, June 2026"
+    title: "Kuala Lumpur, Malaysia, June 2026"
+  - url: "travel/26_6_Malacca.jpg"
+    image_path: "travel/26_6_Malacca.jpg"
+    alt: "Malacca, Malaysia, June 2026"
+    title: "Malacca, Malaysia, June 2026"
+  - url: "travel/26_6_Singapore.jpg"
+    image_path: "travel/26_6_Singapore.jpg"
+    alt: "Singapore, June 2026"
+    title: "Singapore, June 2026"
+  - url: "travel/26_6_Wuhan.jpg"
+    image_path: "travel/26_6_Wuhan.jpg"
+    alt: "Wuhan, June 2026"
+    title: "Wuhan, June 2026"
+  - url: "travel/26_6_Chongqing.jpg"
+    image_path: "travel/26_6_Chongqing.jpg"
+    alt: "Chongqing, June 2026"
+    title: "Chongqing, June 2026"
+  - url: "travel/26_6_Fengjie.jpg"
+    image_path: "travel/26_6_Fengjie.jpg"
+    alt: "Fengjie, June 2026"
+    title: "Fengjie, June 2026"
+  - url: "travel/26_6_Qutang_Gorge.jpg"
+    image_path: "travel/26_6_Qutang_Gorge.jpg"
+    alt: "Qutang Gorge, June 2026"
+    title: "Qutang Gorge, June 2026"
+  - url: "travel/26_6_Wushan.jpg"
+    image_path: "travel/26_6_Wushan.jpg"
+    alt: "Wushan, June 2026"
+    title: "Wushan, June 2026"
+  - url: "travel/26_6_Peishi.jpg"
+    image_path: "travel/26_6_Peishi.jpg"
+    alt: "Peishi, June 2026"
+    title: "Peishi, June 2026"
+  - url: "travel/26_6_Badong.jpg"
+    image_path: "travel/26_6_Badong.jpg"
+    alt: "Badong, June 2026"
+    title: "Badong, June 2026"
+  - url: "travel/26_7_Kaili.jpg"
+    image_path: "travel/26_7_Kaili.jpg"
+    alt: "Kaili, July 2026"
+    title: "Kaili, July 2026"
+  - url: "travel/26_7_Guiyang.jpg"
+    image_path: "travel/26_7_Guiyang.jpg"
+    alt: "Guiyang, July 2026"
+    title: "Guiyang, July 2026"
+  - url: "travel/26_7_HK.jpg"
+    image_path: "travel/26_7_HK.jpg"
+    alt: "Hong Kong, July 2026"
+    title: "Hong Kong, July 2026"
+  - url: "travel/26_9_New_York.jpg"
+    image_path: "travel/26_9_New_York.jpg"
+    alt: "New York Film Festival, New York, September 2026"
+    title: "New York Film Festival, New York, September 2026"
+  - url: "travel/26_11_Macau.jpg"
+    image_path: "travel/26_11_Macau.jpg"
+    alt: "Macau, November 2026"
+    title: "Macau, November 2026"
+  - url: "travel/26_11_HK.jpg"
+    image_path: "travel/26_11_HK.jpg"
+    alt: "Hong Kong, November 2026"
+    title: "Hong Kong, November 2026"
+  - url: "travel/26_12_Palermo.jpg"
+    image_path: "travel/26_12_Palermo.jpg"
+    alt: "Palermo, December 2026"
+    title: "Palermo, December 2026"
+  - url: "travel/26_12_Agrigento.jpg"
+    image_path: "travel/26_12_Agrigento.jpg"
+    alt: "Agrigento, December 2026"
+    title: "Agrigento, December 2026"
 # red dots on the world map: name, latitude, longitude
 places:
   - ["Shanghai", 31.23, 121.47]
   - ["Dalian", 38.91, 121.61]
+  - ["Shenyang", 41.8, 123.43]
   - ["Xining", 36.62, 101.78]
   - ["Chaka Salt Lake, Qinghai", 36.7, 99.1]
   - ["Dunhuang", 40.14, 94.66]
+  - ["Lanzhou", 36.06, 103.83]
+  - ["Yinchuan", 38.49, 106.23]
   - ["Beijing", 39.9, 116.4]
   - ["Datong", 40.08, 113.3]
   - ["Suzhou", 31.3, 120.58]
@@ -175,15 +278,30 @@ places:
   - ["Nanjing", 32.06, 118.8]
   - ["Chongqing", 29.56, 106.55]
   - ["Wulong", 29.33, 107.76]
+  - ["Fengjie", 31.02, 109.46]
+  - ["Wushan", 31.07, 109.88]
+  - ["Badong", 31.04, 110.34]
+  - ["Three Gorges Dam", 30.82, 111.0]
+  - ["Wuhan", 30.59, 114.31]
+  - ["Kaili", 26.57, 107.98]
+  - ["Guiyang", 26.65, 106.63]
   - ["Hong Kong", 22.32, 114.17]
   - ["Macau", 22.2, 113.54]
   - ["Hengqin", 22.12, 113.53]
+  - ["Zhuhai", 22.27, 113.58]
   - ["Seoul", 37.57, 126.98]
   - ["Busan", 35.18, 129.08]
+  - ["Bangkok", 13.76, 100.5]
+  - ["Penang", 5.41, 100.33]
+  - ["Kuala Lumpur", 3.14, 101.69]
+  - ["Malacca", 2.19, 102.25]
+  - ["Singapore", 1.29, 103.85]
   - ["Palermo", 38.12, 13.36]
+  - ["Agrigento", 37.31, 13.58]
   - ["Los Angeles", 34.05, -118.24]
   - ["Las Vegas", 36.17, -115.14]
   - ["Baltimore", 39.29, -76.61]
+  - ["New York", 40.71, -74.01]
   - ["Washington, D.C.", 38.91, -77.04]
 ---
 
