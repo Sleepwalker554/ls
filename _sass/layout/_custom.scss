@@ -480,6 +480,13 @@ a:active {
   p {
     margin: 0.6em 0 0;
   }
+
+  // phones: a smaller card, with some of the page visible around it
+  @media (max-width: 600px) {
+    width: 86vw;
+    max-height: 74vh;
+    font-size: 0.9em;
+  }
 }
 
 @keyframes publication-zoom {
@@ -496,6 +503,7 @@ a:active {
   outline: 0;
 
   @media (max-width: 600px) {
+    max-height: 74vh;
     padding: 1.1em;
   }
 }
