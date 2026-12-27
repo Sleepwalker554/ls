@@ -11,7 +11,6 @@ timeline:
     text: "Bachelor of Engineering, <br>Digital Media Technology"
     place: "Dalian, Liaoning, China"
     logo: "dut-seal.png"
-    url: "https://en.dlut.edu.cn/"
   - side: research
     shift: true # a little to the right of the box above
     dates: "Feb 2024 – May 2025"
@@ -19,14 +18,12 @@ timeline:
     text: "Advisor: Prof. Qiufen Xia"
     points: ["Optimize serverless cold-start latency", "First-author paper and a granted patent"]
     logo: "dut-seal.png"
-    url: "https://faculty.dlut.edu.cn/qfx/zh_CN/index.htm"
   - side: education
     dates: "Aug 2025 – May 2027 (Expected)"
     title: "Johns Hopkins University"
     text: "Master of Science in Engineering, <br>Electrical and Computer Engineering"
     place: "Baltimore, MD, USA"
     logo: "jhu-shield.png"
-    url: "https://engineering.jhu.edu/ece/"
   - side: research
     shift: true
     dates: "Aug 2025 – Present"
@@ -35,7 +32,6 @@ timeline:
     advisor: "Advisor: Prof. Berrak Sisman"
     points: ["Speech and Language Processing", "AI for Health"]
     logo: "clsp-mark.png"
-    url: "https://sites.google.com/view/jhusmile/homepage/members?authuser=0"
 redirect_from: 
   - /about/
   - /about.html

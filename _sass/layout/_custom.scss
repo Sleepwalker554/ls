@@ -437,8 +437,13 @@ a:active {
 
 .publication__title {
   margin: 0;
+  color: var(--global-link-color);
   font-size: 1.1em;
   line-height: 1.35;
+
+  &:hover {
+    color: var(--global-link-color-hover);
+  }
 }
 
 .event--clickable,
@@ -889,7 +894,7 @@ a:active {
   line-height: 1.45;
 }
 
-.page__content a.timeline__box {
+.timeline__box {
   position: relative;
   z-index: 1; // covers the end of its connecting line
   display: flex;
@@ -897,18 +902,13 @@ a:active {
   box-sizing: border-box;
   height: 100%;
   padding: 1em 1.2em;
-  color: var(--global-text-color);
-  text-decoration: none;
   background: var(--global-bg-color);
   border: 1px solid rgba(128, 128, 128, 0.25);
   border-radius: 10px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: box-shadow 0.25s ease;
 
-  &:hover,
-  &:focus-visible {
-    color: var(--global-text-color);
-    border-color: var(--line);
+  &:hover {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
   }
 
@@ -921,10 +921,6 @@ a:active {
     object-fit: contain;
     background: #fff; // the logos have a white background, also in dark mode
     border-radius: 6px; // not a circle: it cuts the corners of the shield
-  }
-
-  &:hover img {
-    box-shadow: none; // the theme adds a shadow to images in links
   }
 }
 
@@ -1049,7 +1045,7 @@ a:active {
     }
   }
 
-  .page__content a.timeline__box {
+  .timeline__box {
     gap: 0.9em;
     padding: 0.8em 0.9em;
 
@@ -1174,7 +1170,7 @@ a:active {
     column-gap: 28px;
   }
 
-  .page__content a.timeline__box {
+  .timeline__box {
     gap: 0.9em;
     padding: 0.7em 0.9em;
 
