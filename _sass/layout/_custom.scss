@@ -805,7 +805,8 @@ a:active {
   display: block;
   width: 100%;
   height: auto;
-  fill: rgba(128, 128, 128, 0.35); // visible in both light and dark mode
+  fill: rgb(128, 128, 128);
+  opacity: 0.35; // visible in both light and dark mode; on the whole drawing, as some shapes in it overlap
 }
 
 .travel-map__dot {

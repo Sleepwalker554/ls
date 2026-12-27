@@ -2,13 +2,14 @@
 World map with a red dot for each of page.places (name, latitude, longitude).
 The page first shows a plain drawn map; the second script replaces it with a zoomable one (MapLibre, map data from OpenFreeMap, no API key needed). If that fails, the drawn map stays.
 The outline of the land is in world-map.svg, made from Natural Earth data (public domain).
+Both maps start and end in the Atlantic at longitude -25, with Asia on the left and the Americas on the right. In world-map.svg the land is drawn twice, side by side, and the viewBox cuts out that part.
 The drawn map shows latitudes 80 to -56, and both directions are linear, so a dot's place follows directly from its coordinates.
 Do not use "//" comments in this script: the production build puts the whole page on one line.
 {% endcomment %}
 <div class="travel-map-frame">
 <div class="travel-map" id="travel-map" role="img" aria-label="World map of the places I have visited: {% for place in page.places %}{{ place[0] | escape }}{% unless forloop.last %}; {% endunless %}{% endfor %}">
 {% include world-map.svg %}
-{% for place in page.places %}<span class="travel-map__dot" data-name="{{ place[0] | escape }}" style="left:{{ place[2] | plus: 180.0 | divided_by: 3.6 | round: 2 }}%;top:{{ 80.0 | minus: place[1] | divided_by: 1.36 | round: 2 }}%"></span>
+{% for place in page.places %}<span class="travel-map__dot" data-name="{{ place[0] | escape }}" style="left:{{ place[2] | plus: 385.0 | modulo: 360.0 | divided_by: 3.6 | round: 2 }}%;top:{{ 80.0 | minus: place[1] | divided_by: 1.36 | round: 2 }}%"></span>
 {% endfor %}<span class="travel-map__label" hidden></span>
 </div>
 <div class="travel-map-live" id="travel-map-live" hidden></div>
@@ -94,13 +95,30 @@ Do not use "//" comments in this script: the production build puts the whole pag
   function start(firstStyle) {
     box.hidden = false;
     box.classList.add("is-loading");
-    var home = { center: [15, 30], zoom: Math.log2(box.clientWidth / 512) };
+    /* The zoom at which the world is exactly as wide as the map. It is also the smallest zoom, so no country shows twice.
+       The bounds make the map stop at its left and right edges, in the Atlantic, instead of going round and round.
+       They are a hair less than 360 degrees wide, as the library takes exactly 360 for zero. */
+    function worldZoom() { return Math.log2(box.clientWidth / 512); }
+    var home = { center: [155, 30], zoom: worldZoom() };
     var map = new maplibregl.Map({
-      container: box, style: firstStyle, center: home.center, zoom: home.zoom, minZoom: Math.min(0, home.zoom), maxZoom: 16,
+      container: box, style: firstStyle, center: home.center, zoom: home.zoom, minZoom: home.zoom, maxZoom: 16, maxBounds: [[-25, -85], [334.999, 85]],
       cooperativeGestures: true, dragRotate: false, pitchWithRotate: false, attributionControl: { compact: true }
     });
     map.touchZoomRotate.disableRotation();
+    /* The width changes with the window and in full screen; a map that showed the whole world keeps doing so. */
+    map.on("resize", function () {
+      if (!box.clientWidth) return;
+      var whole = map.getZoom() <= map.getMinZoom() + 0.01;
+      map.setMinZoom(worldZoom());
+      if (whole) map.setZoom(worldZoom());
+    });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    /* Rounding can leave the zoom a hair above its minimum, so the minus button is greyed out here. */
+    var minus = box.querySelector(".maplibregl-ctrl-zoom-out");
+    map.on("zoom", function () {
+      minus.disabled = map.getZoom() <= map.getMinZoom() + 0.001;
+      minus.setAttribute("aria-disabled", minus.disabled);
+    });
     map.addControl(new maplibregl.FullscreenControl(), "top-right");
     map.addControl({
       onAdd: function () {
@@ -110,7 +128,7 @@ Do not use "//" comments in this script: the production build puts the whole pag
         button.title = "Show the whole world";
         button.setAttribute("aria-label", button.title);
         button.innerHTML = '<i class="fas fa-globe" aria-hidden="true"></i>';
-        button.addEventListener("click", function () { popup.remove(); map.flyTo({ center: home.center, zoom: Math.log2(box.clientWidth / 512) }); });
+        button.addEventListener("click", function () { popup.remove(); map.flyTo({ center: home.center, zoom: worldZoom() }); });
         group.appendChild(button);
         this.group = group;
         return group;
