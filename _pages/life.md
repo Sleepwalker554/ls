@@ -116,6 +116,10 @@ travel_2025:
     image_path: "travel/25_1_Nanjing.jpg"
     alt: "Sun Yat-sen Mausoleum Music Stage, Nanjing, January 2025"
     title: "Sun Yat-sen Mausoleum Music Stage, Nanjing, January 2025"
+  - url: "travel/25_1_Harbin.jpg"
+    image_path: "travel/25_1_Harbin.jpg"
+    alt: "Harbin, January 2025"
+    title: "Harbin, January 2025"
   - url: "travel/25_5_Beijing.jpg"
     image_path: "travel/25_5_Beijing.jpg"
     alt: "The Palace Museum, Beijing, May 2025"
@@ -266,12 +270,20 @@ places:
   - ["Shanghai", 31.23, 121.47]
   - ["Dalian", 38.91, 121.61]
   - ["Shenyang", 41.8, 123.43]
+  - ["Changchun", 43.82, 125.32]
+  - ["Harbin", 45.8, 126.53]
+  - ["Mudanjiang", 44.55, 129.63]
+  - ["Dandong", 40.0, 124.35]
+  - ["Jinzhou", 41.1, 121.13]
   - ["Xining", 36.62, 101.78]
   - ["Chaka Salt Lake, Qinghai", 36.7, 99.1]
   - ["Dunhuang", 40.14, 94.66]
+  - ["Zhangye", 38.93, 100.45]
   - ["Lanzhou", 36.06, 103.83]
   - ["Yinchuan", 38.49, 106.23]
   - ["Beijing", 39.9, 116.4]
+  - ["Tianjin", 39.13, 117.2]
+  - ["Jinan", 36.65, 117.12]
   - ["Datong", 40.08, 113.3]
   - ["Suzhou", 31.3, 120.58]
   - ["Hangzhou", 30.27, 120.15]
@@ -282,9 +294,16 @@ places:
   - ["Wushan", 31.07, 109.88]
   - ["Badong", 31.04, 110.34]
   - ["Three Gorges Dam", 30.82, 111.0]
+  - ["Yichang", 30.69, 111.29]
   - ["Wuhan", 30.59, 114.31]
   - ["Kaili", 26.57, 107.98]
   - ["Guiyang", 26.65, 106.63]
+  - ["Kunming", 25.04, 102.71]
+  - ["Dali", 25.61, 100.27]
+  - ["Lijiang", 26.86, 100.23]
+  - ["Sanya", 18.25, 109.51]
+  - ["Lhasa", 29.65, 91.14]
+  - ["Shigatse", 29.27, 88.88]
   - ["Hong Kong", 22.32, 114.17]
   - ["Macau", 22.2, 113.54]
   - ["Hengqin", 22.12, 113.53]
