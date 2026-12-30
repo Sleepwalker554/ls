@@ -35,7 +35,7 @@
         <img src="{{ base_path }}/images/{{ post.figure }}" alt="">
       </figure>
     {% endif %}
-    <h2 id="publication-dialog-title"><a href="{{ post.paperurl }}">{{ title }}</a></h2>
+    <h2 id="publication-dialog-title">{% if post.paperurl %}<a href="{{ post.paperurl }}">{{ title }}</a>{% else %}{{ title }}{% endif %}</h2>
     {{ linked_details }}
     {% if post.extra_links %}<p class="link-buttons">{% for link in post.extra_links %}{% include link-button.html name=link.name url=link.url %}{% endfor %}</p>{% endif %}
     {% if post.abstract %}<p class="publication-dialog__abstract">{{ post.abstract }}</p>{% endif %}
