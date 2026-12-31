@@ -146,6 +146,11 @@ a:active {
 
 .pdf-viewer--document .pdf-viewer__page {
   position: relative;
+
+  // a grey band between the pages
+  + .pdf-viewer__page {
+    border-top: 14px solid #c8c8ce;
+  }
 }
 
 .pdf-viewer__link {
@@ -372,6 +377,13 @@ a:active {
     .pdf-viewer__page {
       min-width: 720px; // readable on phones, where the page also scrolls sideways
     }
+
+    // phones: as large as the cards on the Publications page
+    @media (max-width: 600px) {
+      width: 86vw;
+      height: 74vh;
+      border-radius: 10px;
+    }
   }
 
   .pdf-viewer__page {
@@ -384,6 +396,20 @@ a:active {
 
   .photo-viewer__next {
     right: 24px; // clear of the scrollbar
+  }
+
+  // phones: the CV is a plain card like the others, without page buttons and caption
+  @media (max-width: 600px) {
+    &:has(.pdf-viewer--document) {
+      &::backdrop {
+        background: rgba(0, 0, 0, 0.7);
+      }
+
+      > button,
+      > p {
+        display: none;
+      }
+    }
   }
 }
 
