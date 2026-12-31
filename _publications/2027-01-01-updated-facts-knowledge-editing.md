@@ -2,7 +2,7 @@
 title: 'Updated Facts Answer the Wrong Questions: Knowledge Editing Across Text and Speech'
 collection: publications
 category: conferences
-publication_order: 0
+publication_order: 2
 permalink: /publication/2027-01-01-updated-facts-knowledge-editing
 date: 2027-01-01
 venue: 'Submitted to ARR January 2027 (Preferred Venue: ACL 2027) [Under Review]'

@@ -2,7 +2,7 @@
 title: 'Concentrated Causal Influence, Distributed Diagnostic Information: Cognitive Impairment Decisions in Large Audio-Language Models'
 collection: publications
 category: conferences
-publication_order: 1
+publication_order: 3
 permalink: /publication/2026-12-31-concentrated-causal-influence
 date: 2026-12-31
 venue: 'Submitted to NAACL 2027 [Under Review]'

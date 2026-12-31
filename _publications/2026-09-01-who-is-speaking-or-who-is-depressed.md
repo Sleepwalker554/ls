@@ -2,7 +2,7 @@
 title: 'Who is Speaking or Who is Depressed? A Controlled Study of Speaker Leakage in Speech-Based Depression Detection'
 collection: publications
 category: conferences
-publication_order: 5
+publication_order: 7
 permalink: /publication/2026-09-01-who-is-speaking-or-who-is-depressed
 date: 2026-09-01
 venue: 'Interspeech'

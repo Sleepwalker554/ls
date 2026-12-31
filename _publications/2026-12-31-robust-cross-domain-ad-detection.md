@@ -2,7 +2,7 @@
 title: 'Robust Cross-Domain Speech-Based Alzheimer''s Disease Detection via Iterative Adversarial Self-Training'
 collection: publications
 category: conferences
-publication_order: 2
+publication_order: 4
 permalink: /publication/2026-12-31-robust-cross-domain-ad-detection
 date: 2026-12-31
 venue: 'Submitted to ICASSP 2027 [Under Review]'
